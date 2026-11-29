@@ -1107,7 +1107,7 @@ async function loadRustPlusEvents(filter=currentRustPlusEventFilter){
     const response=await fetch("/api/rustplus-events?limit=100",{cache:"no-store"});
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||"Ошибка загрузки событий");
-    const allEvents=(Array.isArray(data.events)?data.events:[]).slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+    const allEvents=(Array.isArray(data.events)?data.events:[]).filter(event=>{const type=String(event.event_type||"").toLowerCase();return !/oil.?rig|oilrig|crate|cargo/.test(type);}).slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
     const shopEvents=allEvents.filter(isNewShopEvent);
     const count=$("rp-shop-count"); if(count)count.textContent=String(shopEvents.length);
     const events=filter==="shops"?shopEvents:allEvents;
@@ -1244,10 +1244,6 @@ async function loadRustPlusProfile(){
           <p class="rp-hint">Событие появится в ленте, только если Worker запишет его в rustplus_events. Отправка сообщения в Team Chat сама по себе не подтверждает состояние датчика на сайте.</p>
         </article>
       </div>
-      <div class="rp-device-grid">
-        <article class="panel rp-device"><div class="rp-device-icon">⚓</div><div><h3>НЕФТЯНЫЕ ВЫШКИ</h3><p class="muted">Малая и большая нефтянка.</p></div><div class="status neutral">Ожидает источник событий от Worker.</div></article>
-        <article class="panel rp-device"><div class="rp-device-icon">📦</div><div><h3>КРЕЙТЫ И CHINOOK</h3><p class="muted">События вертолёта и контейнеров.</p></div><div class="status neutral">Ожидает источник событий от Worker.</div></article>
-      </div>
       <div class="rp-settings">
 
         <label class="favorite-filter">
@@ -1255,13 +1251,6 @@ async function loadRustPlusProfile(){
             ${u.notify_heli?"checked":""}
             onchange="saveRadarSettings()">
           🚁 Оповещать о Патрульном вертолёте
-        </label>
-
-        <label class="favorite-filter">
-          <input type="checkbox" id="chk-cargo"
-            ${u.notify_cargo?"checked":""}
-            onchange="saveRadarSettings()">
-          🚢 Оповещать о Корабле (Cargo)
         </label>
 
         <label class="favorite-filter">
@@ -1334,7 +1323,6 @@ async function saveRadarSettings(){
 
   const settings={
     notify_heli:$("chk-heli").checked,
-    notify_cargo:$("chk-cargo").checked,
     chat_commands:$("chk-cmd").checked,
     notify_team_deaths:$("chk-team-deaths").checked
   };
