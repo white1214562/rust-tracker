@@ -1070,9 +1070,6 @@ function getEventTitle(event){
   if(type.includes("heli")||type.includes("helicopter")){
     return "🚁 Событие с патрульным вертолётом";
   }
-  if(type.includes("cargo")){
-    return "🚢 Событие Cargo";
-  }
   return "📡 "+String(event.event_type||"Событие Rust+");
 }
 
