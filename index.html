@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101114">
-<title>RUST RADAR — Steam и серверы Rust</title>
+<title>RUST HELPER — Steam и серверы Rust</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2221%22 fill=%22%23211b30%22 stroke=%22%23c7a8ff%22 stroke-width=%223%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2214%22 fill=%22none%22 stroke=%22%239870d8%22 stroke-width=%222%22/%3E%3Cpath d=%22M24 5v38M5 24h38%22 stroke=%22%239870d8%22 stroke-opacity=%22.6%22/%3E%3Cpath d=%22M24 24 38 11%22 stroke=%22%23e1ceff%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2234%22 cy=%2215%22 r=%223.5%22 fill=%22%23e1ceff%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%223%22 fill=%22%23c7a8ff%22/%3E%3C/svg%3E">
 
 <style>
@@ -129,7 +129,7 @@ footer{margin-top:40px;padding:28px 20px;background:#17191d;border-top:1px solid
 }
 @media(max-width:380px){.filters{grid-template-columns:1fr}.profile-head{align-items:flex-start}.avatar{width:62px;height:62px}}
 
-/* RUST RADAR — обновлённая визуальная тема */
+/* RUST HELPER — обновлённая визуальная тема */
 :root{
   --bg:#100e18;
   --panel:#191525;
@@ -237,7 +237,7 @@ footer{background:#171321;border-top-color:#3a3150}
 @media(max-width:650px){.rp-connections,.rp-device-grid{grid-template-columns:1fr}.rp-panel-head{align-items:flex-start}}
 
 
-/* Rust Radar brand logo */
+/* Rust Helper brand logo */
 .brand-logo{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;flex-shrink:0}
 .brand-logo:hover{text-decoration:none;filter:brightness(1.12)}
 .brand-mark{width:42px;height:42px;display:block;filter:drop-shadow(0 0 10px rgba(174,132,235,.22))}
@@ -251,8 +251,8 @@ footer{background:#171321;border-top-color:#3a3150}
 <body>
 
 <header>
-  <a class="brand-logo" href="#" aria-label="Rust Radar — на главную">
-    <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Знак радара">
+  <a class="brand-logo" href="#" aria-label="Rust Helper — на главную">
+    <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Знак Rust Helper">
       <defs>
         <linearGradient id="radarGradient" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stop-color="#e1ceff"/>
@@ -267,12 +267,12 @@ footer{background:#171321;border-top-color:#3a3150}
       <circle cx="34" cy="15" r="3.2" fill="#e1ceff"/>
       <circle cx="24" cy="24" r="2.8" fill="#c7a8ff"/>
     </svg>
-    <span class="brand-wordmark">RUST <b>RADAR</b></span>
+    <span class="brand-wordmark">RUST <b>HELPER</b></span>
   </a>
   <nav>
     <a href="#players">Игроки</a>
     <a href="#servers">Серверы</a>
-    <a href="rustplus.html" target="_blank" rel="noopener">Rust+ Radar ↗</a>
+    <a href="rustplus.html" target="_blank" rel="noopener">Rust+ Helper ↗</a>
     <a href="#history">История</a>
   </nav>
 </header>
@@ -430,7 +430,7 @@ footer{background:#171321;border-top-color:#3a3150}
 </main>
 
 <footer>
-  RUST RADAR © 2026<br>
+  RUST HELPER © 2026<br>
   Неофициальный фанатский проект. Не связан с Valve или Facepunch.<br>
   Данные серверов: <a href="https://rust.wiki/" target="_blank" rel="noopener">rust.wiki</a>
 </footer>
@@ -1028,10 +1028,6 @@ function getEventTitle(event){
     return "🚁 Событие с патрульным вертолётом";
   }
 
-  if(type.includes("cargo")){
-    return "🚢 Событие Cargo";
-  }
-
   return "📡 "+String(event.event_type||"Событие Rust+");
 }
 
@@ -1051,7 +1047,7 @@ async function loadRustPlusEvents(){
     }
 
     const events=(Array.isArray(data.events)?data.events:[])
-      .filter(event=>String(event.event_type||"").toLowerCase()!=="player_position");
+      .filter(event=>{const type=String(event.event_type||"").toLowerCase();return type!=="player_position"&&!/oil.?rig|oilrig|crate|cargo/.test(type);});
 
     if(!events.length){
       list.innerHTML=`
@@ -1192,7 +1188,7 @@ async function loadRustPlusProfile(){
 
       <div class="panel rp-dashboard">
         <div class="rp-panel-head">
-          <div><h3>ПОДКЛЮЧЁННЫЕ СЕРВЕРЫ RUST+</h3><p class="muted">Статус соединений из базы Rust Radar.</p></div>
+          <div><h3>ПОДКЛЮЧЁННЫЕ СЕРВЕРЫ RUST+</h3><p class="muted">Статус соединений из базы Rust Helper.</p></div>
           <button class="secondary" type="button" onclick="loadRustPlusConnections()">↻ ОБНОВИТЬ</button>
         </div>
         <div id="rp-connections-list"><div class="loading">Проверяем подключения...</div></div>
@@ -1209,10 +1205,6 @@ async function loadRustPlusProfile(){
           <p class="rp-hint">Worker должен передавать события сигнализации в Supabase, чтобы они появились в ленте.</p>
         </article>
       </div>
-      <div class="rp-device-grid">
-        <article class="panel rp-device"><div class="rp-device-icon">⚓</div><div><h3>НЕФТЯНЫЕ ВЫШКИ</h3><p class="muted">Малая и большая нефтянка.</p></div><div class="status neutral">Ожидает источник событий от Worker.</div></article>
-        <article class="panel rp-device"><div class="rp-device-icon">📦</div><div><h3>КРЕЙТЫ И CHINOOK</h3><p class="muted">События вертолёта и контейнеров.</p></div><div class="status neutral">Ожидает источник событий от Worker.</div></article>
-      </div>
       <div class="rp-settings">
 
         <label class="favorite-filter">
@@ -1220,13 +1212,6 @@ async function loadRustPlusProfile(){
             ${u.notify_heli?"checked":""}
             onchange="saveRadarSettings()">
           🚁 Оповещать о Патрульном вертолёте
-        </label>
-
-        <label class="favorite-filter">
-          <input type="checkbox" id="chk-cargo"
-            ${u.notify_cargo?"checked":""}
-            onchange="saveRadarSettings()">
-          🚢 Оповещать о Корабле (Cargo)
         </label>
 
         <label class="favorite-filter">
@@ -1291,7 +1276,6 @@ async function saveRadarSettings(){
 
   const settings={
     notify_heli:$("chk-heli").checked,
-    notify_cargo:$("chk-cargo").checked,
     chat_commands:$("chk-cmd").checked,
     notify_team_deaths:$("chk-team-deaths").checked
   };

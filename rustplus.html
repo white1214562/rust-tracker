@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101114">
-<title>RUST RADAR — Rust+ Radar</title>
+<title>RUST HELPER — Rust+ Helper</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2221%22 fill=%22%23211b30%22 stroke=%22%23c7a8ff%22 stroke-width=%223%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2214%22 fill=%22none%22 stroke=%22%239870d8%22 stroke-width=%222%22/%3E%3Cpath d=%22M24 5v38M5 24h38%22 stroke=%22%239870d8%22 stroke-opacity=%22.6%22/%3E%3Cpath d=%22M24 24 38 11%22 stroke=%22%23e1ceff%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2234%22 cy=%2215%22 r=%223.5%22 fill=%22%23e1ceff%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%223%22 fill=%22%23c7a8ff%22/%3E%3C/svg%3E">
 
 <style>
@@ -129,7 +129,7 @@ footer{margin-top:40px;padding:28px 20px;background:#17191d;border-top:1px solid
 }
 @media(max-width:380px){.filters{grid-template-columns:1fr}.profile-head{align-items:flex-start}.avatar{width:62px;height:62px}}
 
-/* RUST RADAR — обновлённая визуальная тема */
+/* RUST HELPER — обновлённая визуальная тема */
 :root{
   --bg:#100e18;
   --panel:#191525;
@@ -234,10 +234,18 @@ footer{background:#171321;border-top-color:#3a3150}
 .rp-command-row{display:flex;gap:8px;flex-wrap:wrap}
 .rp-command-row button{flex:1;min-width:110px}
 .rp-hint{font-size:11px;color:var(--muted);line-height:1.6}
+.rp-dashboard-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:11px}
+.rp-connection-state{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;background:#30283e;font-size:10px;font-weight:800}
+.rp-connection-state.good{color:#9ce8b3;background:#193426}
+.rp-connection-state.bad{color:#ffaaaa;background:#3b2020}
+.rp-event-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:7px;color:var(--muted);font-size:11px}
+.rp-event.alarm{border-color:#9b744c;background:linear-gradient(145deg,#30251f,#191525)}
+.rp-event.player-event{border-left:3px solid #8d70bb}
+.rp-section-note{margin-top:9px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:11px;line-height:1.6}
 @media(max-width:650px){.rp-connections,.rp-device-grid{grid-template-columns:1fr}.rp-panel-head{align-items:flex-start}}
 
 
-/* Rust Radar brand logo */
+/* Rust Helper brand logo */
 .brand-logo{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;flex-shrink:0}
 .brand-logo:hover{text-decoration:none;filter:brightness(1.12)}
 .brand-mark{width:42px;height:42px;display:block;filter:drop-shadow(0 0 10px rgba(174,132,235,.22))}
@@ -246,18 +254,28 @@ footer{background:#171321;border-top-color:#3a3150}
 @media(max-width:520px){.brand-mark{width:35px;height:35px}.brand-wordmark{font-size:17px;letter-spacing:1px}}
 
 
-/* Отдельная страница Rust+ Radar */
+/* Отдельная страница Rust+ Helper */
 .rustplus-page .hero,.rustplus-page #players,.rustplus-page #servers,.rustplus-page #history{display:none!important}
 .rustplus-page main{max-width:1250px;min-height:calc(100vh - 150px);padding-top:32px}
 .rustplus-page #rustplus{margin-bottom:30px}
+/* New shop events */
+.rp-event.shop-event{border-color:#8a70c7;background:linear-gradient(145deg,#29213c,#171321);border-left:3px solid #c7a8ff}
+.rp-shop-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rp-shop-square{display:inline-flex;align-items:center;padding:6px 10px;border:1px solid #7050ad;border-radius:7px;background:#332747;color:#e1ceff;font-weight:900;letter-spacing:.5px}
+.rp-shop-details{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;color:var(--muted);font-size:11px}
+.rp-event-filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.rp-event-filters button{padding:8px 12px;font-size:11px}
+.rp-event-filters button.active{background:linear-gradient(135deg,#9870d8,#7050ad);color:#fff}
+.rp-shop-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #493b60;border-radius:9px;background:#211b30;color:var(--muted);font-size:12px}
+.rp-shop-summary strong{color:#e1ceff;font-size:20px}
 </style>
 </head>
 
 <body class="rustplus-page">
 
 <header>
-  <a class="brand-logo" href="#" aria-label="Rust Radar — на главную">
-    <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Знак радара">
+  <a class="brand-logo" href="#" aria-label="Rust Helper — на главную">
+    <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Знак Rust Helper">
       <defs>
         <linearGradient id="radarGradient" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stop-color="#e1ceff"/>
@@ -272,7 +290,7 @@ footer{background:#171321;border-top-color:#3a3150}
       <circle cx="34" cy="15" r="3.2" fill="#e1ceff"/>
       <circle cx="24" cy="24" r="2.8" fill="#c7a8ff"/>
     </svg>
-    <span class="brand-wordmark">RUST <b>RADAR</b></span>
+    <span class="brand-wordmark">RUST <b>HELPER</b></span>
   </a>
   <nav>
     <a href="#players">Игроки</a>
@@ -441,7 +459,7 @@ footer{background:#171321;border-top-color:#3a3150}
 </main>
 
 <footer>
-  RUST RADAR © 2026<br>
+  RUST HELPER © 2026<br>
   Неофициальный фанатский проект. Не связан с Valve или Facepunch.<br>
   Данные серверов: <a href="https://rust.wiki/" target="_blank" rel="noopener">rust.wiki</a>
 </footer>
@@ -1031,76 +1049,79 @@ function getEventSquare(event) {
 function getEventTitle(event){
   const type=String(event.event_type||"").toLowerCase();
 
-  if(type.includes("team_death")||type.includes("death")){
-    return "☠️ Смерть участника команды";
+  if(type.includes("alarm")||type.includes("smart_alarm")){
+    return "◉ Сработала Сигнализация";
   }
-
+  if(type.includes("respawn")||type.includes("revive")){
+    return "↻ Игрок возродился";
+  }
+  if(type.includes("team_death")||type.includes("death")){
+    return "☠️ Игрок умер";
+  }
+  if(type.includes("join")||type.includes("connected")||type.includes("player_online")){
+    return "● Игрок вошёл в игру";
+  }
+  if(type.includes("leave")||type.includes("disconnect")||type.includes("player_offline")){
+    return "○ Игрок вышел из игры";
+  }
+  if(type.includes("position")||type.includes("move")){
+    return "⌖ Изменение позиции игрока";
+  }
   if(type.includes("heli")||type.includes("helicopter")){
     return "🚁 Событие с патрульным вертолётом";
   }
-
-  if(type.includes("cargo")){
-    return "🚢 Событие Cargo";
-  }
-
   return "📡 "+String(event.event_type||"Событие Rust+");
 }
 
-async function loadRustPlusEvents(){
+function isNewShopEvent(event){
+  const type=String(event.event_type||"").toLowerCase();
+  return ["new_shop","shop_discovered","vending_machine_discovered","new_vending_machine"].includes(type) || type.includes("new_shop");
+}
+function getShopData(event){
+  const data=event.event_data||{};
+  const name=data.shop_name||data.shopName||data.name||data.market_name||data.marketName||data.vending_machine_name||"Торговый автомат";
+  const square=data.square||data.grid_square||data.gridSquare||data.grid||data.shop_square||"Квадрат не передан Worker";
+  const x=data.x??data.world_x??data.worldX??data.position?.x??data.coordinates?.x;
+  const z=data.z??data.world_z??data.worldZ??data.position?.z??data.coordinates?.z;
+  const hasX=x!==undefined&&x!==null&&x!==""&&Number.isFinite(Number(x));
+  const hasZ=z!==undefined&&z!==null&&z!==""&&Number.isFinite(Number(z));
+  const coords=hasX||hasZ ? "X: "+(hasX?x:"—")+" | Z: "+(hasZ?z:"—") : "Координаты не указаны";
+  return {name:String(name),square:String(square),coords};
+}
+let currentRustPlusEventFilter="all";
+function setRustPlusEventFilter(filter){
+  currentRustPlusEventFilter=filter;
+  document.querySelectorAll("[data-event-filter]").forEach(item=>{
+    item.classList.toggle("active",item.dataset.eventFilter===filter);
+    item.classList.toggle("secondary",item.dataset.eventFilter!==filter);
+  });
+  loadRustPlusEvents(filter);
+}
+async function loadRustPlusEvents(filter=currentRustPlusEventFilter){
   const list=$("rp-events-list");
   if(!list)return;
-
   try{
-    const response=await fetch("/api/rustplus-events?limit=50",{
-      cache:"no-store"
-    });
-
+    const response=await fetch("/api/rustplus-events?limit=100",{cache:"no-store"});
     const data=await response.json();
-
-    if(!response.ok){
-      throw new Error(data.error||"Ошибка загрузки событий");
-    }
-
-    const events=(Array.isArray(data.events)?data.events:[])
-      .filter(event=>String(event.event_type||"").toLowerCase()!=="player_position");
-
-    if(!events.length){
-      list.innerHTML=`
-        <div class="empty">
-          Пока нет событий.<br>
-          Когда сборщик Rust+ начнёт записывать события в базу, они появятся здесь.
-        </div>
-      `;
-      return;
-    }
-
+    if(!response.ok)throw new Error(data.error||"Ошибка загрузки событий");
+    const allEvents=(Array.isArray(data.events)?data.events:[]).filter(event=>{const type=String(event.event_type||"").toLowerCase();return !/oil.?rig|oilrig|crate|cargo/.test(type);}).slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+    const shopEvents=allEvents.filter(isNewShopEvent);
+    const count=$("rp-shop-count"); if(count)count.textContent=String(shopEvents.length);
+    const events=filter==="shops"?shopEvents:allEvents;
+    if(!events.length){list.innerHTML='<div class="empty">'+(filter==="shops"?'Новых магазинов пока не обнаружено.':'Пока нет событий Rust+.')+'</div>';return;}
     list.innerHTML=events.map(event=>{
-      const player=getEventPlayer(event);
-      const square=getEventSquare(event);
-      const title=getEventTitle(event);
-      const time=formatEventTime(event.created_at);
-
-      return `
-        <div class="rp-event">
-          <h4>${escapeHTML(title)}</h4>
-          <p>
-            Игрок: <strong>${escapeHTML(player)}</strong><br>
-            Квадрат: <strong>${escapeHTML(square)}</strong><br>
-            Время: ${escapeHTML(time)}
-          </p>
-        </div>
-      `;
+      const type=String(event.event_type||"").toLowerCase(), time=formatEventTime(event.created_at), serverIp=event.server_ip||"";
+      if(isNewShopEvent(event)){
+        const shop=getShopData(event);
+        return '<article class="rp-event shop-event"><div class="rp-shop-heading"><h4>🏪 Новый магазин обнаружен</h4><span class="rp-shop-square">'+escapeHTML(shop.square)+'</span></div><p>Название: <strong>'+escapeHTML(shop.name)+'</strong></p><div class="rp-shop-details"><span>'+escapeHTML(shop.coords)+'</span><span>Время: '+escapeHTML(time)+'</span>'+(serverIp?'<span>Сервер: '+escapeHTML(serverIp)+'</span>':'')+'</div></article>';
+      }
+      const player=getEventPlayer(event), square=getEventSquare(event), title=getEventTitle(event);
+      const isAlarm=type.includes("alarm"), isPlayerEvent=/death|respawn|revive|join|leave|disconnect|position|move/.test(type);
+      const eventData=event.event_data||{}, steamId=eventData.steam_id||eventData.steamId||event.steam_id||"";
+      return '<div class="rp-event '+(isAlarm?'alarm':isPlayerEvent?'player-event':'')+'"><h4>'+escapeHTML(title)+'</h4><p>Игрок: <strong>'+escapeHTML(player)+'</strong><br>Квадрат / координаты: <strong>'+escapeHTML(square)+'</strong><br>Время: '+escapeHTML(time)+'</p><div class="rp-event-meta">'+(steamId?'<span>SteamID: '+escapeHTML(steamId)+'</span>':'')+(serverIp?'<span>Сервер: '+escapeHTML(serverIp)+'</span>':'')+'<span>Тип: '+escapeHTML(event.event_type||'—')+'</span></div></div>';
     }).join("");
-
-  }catch(error){
-    list.innerHTML=`
-      <div class="status bad">
-        Не удалось загрузить события: ${escapeHTML(error.message)}
-      </div>
-    `;
-  }
+  }catch(error){list.innerHTML='<div class="status bad">Не удалось загрузить события: '+escapeHTML(error.message)+'</div>';}
 }
-
 
 /* Rust+ connections and command shortcuts */
 async function loadRustPlusConnections(){
@@ -1203,7 +1224,7 @@ async function loadRustPlusProfile(){
 
       <div class="panel rp-dashboard">
         <div class="rp-panel-head">
-          <div><h3>ПОДКЛЮЧЁННЫЕ СЕРВЕРЫ RUST+</h3><p class="muted">Статус соединений из базы Rust Radar.</p></div>
+          <div><h3>ПОДКЛЮЧЁННЫЕ СЕРВЕРЫ RUST+</h3><p class="muted">Статус соединений из базы Rust Helper.</p></div>
           <button class="secondary" type="button" onclick="loadRustPlusConnections()">↻ ОБНОВИТЬ</button>
         </div>
         <div id="rp-connections-list"><div class="loading">Проверяем подключения...</div></div>
@@ -1216,13 +1237,9 @@ async function loadRustPlusProfile(){
         </article>
         <article class="panel rp-device">
           <div class="rp-device-icon">◉</div><div><h3>СИГНАЛИЗАЦИЯ</h3><p class="muted">Smart Alarm и уведомления о событиях базы.</p></div>
-          <div class="status neutral">Статус датчика пока не предоставляется API сайта.</div>
-          <p class="rp-hint">Worker должен передавать события сигнализации в Supabase, чтобы они появились в ленте.</p>
+          <div class="status neutral">Ожидание подтверждённого события из истории Rust+.</div>
+          <p class="rp-hint">Событие появится в ленте, только если Worker запишет его в rustplus_events. Отправка сообщения в Team Chat сама по себе не подтверждает состояние датчика на сайте.</p>
         </article>
-      </div>
-      <div class="rp-device-grid">
-        <article class="panel rp-device"><div class="rp-device-icon">⚓</div><div><h3>НЕФТЯНЫЕ ВЫШКИ</h3><p class="muted">Малая и большая нефтянка.</p></div><div class="status neutral">Ожидает источник событий от Worker.</div></article>
-        <article class="panel rp-device"><div class="rp-device-icon">📦</div><div><h3>КРЕЙТЫ И CHINOOK</h3><p class="muted">События вертолёта и контейнеров.</p></div><div class="status neutral">Ожидает источник событий от Worker.</div></article>
       </div>
       <div class="rp-settings">
 
@@ -1231,13 +1248,6 @@ async function loadRustPlusProfile(){
             ${u.notify_heli?"checked":""}
             onchange="saveRadarSettings()">
           🚁 Оповещать о Патрульном вертолёте
-        </label>
-
-        <label class="favorite-filter">
-          <input type="checkbox" id="chk-cargo"
-            ${u.notify_cargo?"checked":""}
-            onchange="saveRadarSettings()">
-          🚢 Оповещать о Корабле (Cargo)
         </label>
 
         <label class="favorite-filter">
@@ -1258,22 +1268,23 @@ async function loadRustPlusProfile(){
 
       <div id="rp-save-msg" style="margin-top:12px;font-size:12px;color:var(--green)"></div>
 
+      <div class="rp-section-note">
+        Страница получает только данные, которые опубликованы через API сайта. Текущий API отдаёт подключения и историю rustplus_events; отдельные статусы Worker, CompanionBridge и подтверждения Team Chat пока не передаются, поэтому сайт не будет показывать их как «онлайн» без реального источника.
+      </div>
       <div class="panel" style="margin-top:20px">
-        <h3>☠️ СОБЫТИЯ КОМАНДЫ</h3>
+        <h3>📡 ИСТОРИЯ СОБЫТИЙ RUST+</h3>
 
         <p class="muted" style="margin-bottom:12px">
           История обнаруженных событий Rust+.
         </p>
 
-        <div id="rp-events-list">
-          <div class="loading">Загружаем события...</div>
+        <div class="rp-shop-summary"><span>🏪 Найдено магазинов в истории</span><strong id="rp-shop-count">0</strong></div>
+        <div class="rp-event-filters" role="group" aria-label="Фильтр событий">
+          <button type="button" class="active" data-event-filter="all" onclick="setRustPlusEventFilter('all')">ВСЕ СОБЫТИЯ</button>
+          <button type="button" class="secondary" data-event-filter="shops" onclick="setRustPlusEventFilter('shops')">🏪 МАГАЗИНЫ</button>
         </div>
-
-        <div class="rp-actions">
-          <button class="secondary" onclick="loadRustPlusEvents()">
-            ↻ ОБНОВИТЬ СОБЫТИЯ
-          </button>
-        </div>
+        <div id="rp-events-list"><div class="loading">Загружаем события...</div></div>
+        <div class="rp-actions"><button class="secondary" onclick="loadRustPlusEvents(currentRustPlusEventFilter)">↻ ОБНОВИТЬ СОБЫТИЯ</button></div>
       </div>
     `;
 
@@ -1287,6 +1298,7 @@ async function loadRustPlusProfile(){
     rustPlusEventsTimer=setInterval(()=>{
       if(document.visibilityState==="visible"){
         loadRustPlusEvents();
+        loadRustPlusConnections();
       }
     },15000);
 
@@ -1308,7 +1320,6 @@ async function saveRadarSettings(){
 
   const settings={
     notify_heli:$("chk-heli").checked,
-    notify_cargo:$("chk-cargo").checked,
     chat_commands:$("chk-cmd").checked,
     notify_team_deaths:$("chk-team-deaths").checked
   };
