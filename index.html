@@ -1051,7 +1051,7 @@ async function loadRustPlusEvents(){
     }
 
     const events=(Array.isArray(data.events)?data.events:[])
-      .filter(event=>String(event.event_type||"").toLowerCase()!=="player_position");
+      .filter(event=>{const type=String(event.event_type||"").toLowerCase();return type!=="player_position"&&!/oil.?rig|oilrig|crate|cargo/.test(type);});
 
     if(!events.length){
       list.innerHTML=`
@@ -1209,10 +1209,6 @@ async function loadRustPlusProfile(){
           <p class="rp-hint">Worker должен передавать события сигнализации в Supabase, чтобы они появились в ленте.</p>
         </article>
       </div>
-      <div class="rp-device-grid">
-        <article class="panel rp-device"><div class="rp-device-icon">⚓</div><div><h3>НЕФТЯНЫЕ ВЫШКИ</h3><p class="muted">Малая и большая нефтянка.</p></div><div class="status neutral">Ожидает источник событий от Worker.</div></article>
-        <article class="panel rp-device"><div class="rp-device-icon">📦</div><div><h3>КРЕЙТЫ И CHINOOK</h3><p class="muted">События вертолёта и контейнеров.</p></div><div class="status neutral">Ожидает источник событий от Worker.</div></article>
-      </div>
       <div class="rp-settings">
 
         <label class="favorite-filter">
@@ -1220,13 +1216,6 @@ async function loadRustPlusProfile(){
             ${u.notify_heli?"checked":""}
             onchange="saveRadarSettings()">
           🚁 Оповещать о Патрульном вертолёте
-        </label>
-
-        <label class="favorite-filter">
-          <input type="checkbox" id="chk-cargo"
-            ${u.notify_cargo?"checked":""}
-            onchange="saveRadarSettings()">
-          🚢 Оповещать о Корабле (Cargo)
         </label>
 
         <label class="favorite-filter">
@@ -1291,7 +1280,6 @@ async function saveRadarSettings(){
 
   const settings={
     notify_heli:$("chk-heli").checked,
-    notify_cargo:$("chk-cargo").checked,
     chat_commands:$("chk-cmd").checked,
     notify_team_deaths:$("chk-team-deaths").checked
   };
