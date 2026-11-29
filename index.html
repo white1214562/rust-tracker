@@ -254,12 +254,12 @@ footer{background:#171321;border-top-color:#3a3150}
   <a class="brand-logo" href="#" aria-label="Rust Helper — на главную">
     <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Знак Rust Helper">
       <defs>
-        <linearGradient id="radarGradient" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="helperGradient" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stop-color="#e1ceff"/>
           <stop offset="1" stop-color="#9870d8"/>
         </linearGradient>
       </defs>
-      <circle cx="24" cy="24" r="20" fill="#211b30" stroke="url(#radarGradient)" stroke-width="2"/>
+      <circle cx="24" cy="24" r="20" fill="#211b30" stroke="url(#helperGradient)" stroke-width="2"/>
       <circle cx="24" cy="24" r="13" fill="none" stroke="#9870d8" stroke-opacity=".8" stroke-width="1.5"/>
       <circle cx="24" cy="24" r="6" fill="none" stroke="#c7a8ff" stroke-opacity=".9" stroke-width="1.5"/>
       <path d="M24 4v40M4 24h40" stroke="#9870d8" stroke-opacity=".45" stroke-width="1"/>
@@ -278,7 +278,7 @@ footer{background:#171321;border-top-color:#3a3150}
 </header>
 
 <section class="hero">
-  <h1>RUST <span class="orange">RADAR</span></h1>
+  <h1>RUST <span class="orange">HELPER</span></h1>
   <p>Steam-профили, статистика Rust и реальные игровые серверы</p>
   <div class="player-search">
     <input id="playerSearch" placeholder="SteamID64 или ссылка на профиль..." autocomplete="off">
@@ -1210,21 +1210,21 @@ async function loadRustPlusProfile(){
         <label class="favorite-filter">
           <input type="checkbox" id="chk-heli"
             ${u.notify_heli?"checked":""}
-            onchange="saveRadarSettings()">
+            onchange="saveHelperSettings()">
           🚁 Оповещать о Патрульном вертолёте
         </label>
 
         <label class="favorite-filter">
           <input type="checkbox" id="chk-cmd"
             ${u.chat_commands?"checked":""}
-            onchange="saveRadarSettings()">
+            onchange="saveHelperSettings()">
           💬 Команды в чате (!pop, !time)
         </label>
 
         <label class="favorite-filter">
           <input type="checkbox" id="chk-team-deaths"
             ${u.notify_team_deaths!==false?"checked":""}
-            onchange="saveRadarSettings()">
+            onchange="saveHelperSettings()">
           ☠️ Смерти участников команды
         </label>
 
@@ -1269,7 +1269,7 @@ async function loadRustPlusProfile(){
 
 /* Сохранение настроек Rust+ */
 
-async function saveRadarSettings(){
+async function saveHelperSettings(){
   const msg=$("rp-save-msg");
 
   if(!msg)return;
