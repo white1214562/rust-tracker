@@ -1023,24 +1023,22 @@ const rustCameraGroups=[
   {name:"Малая нефтяная вышка",codes:["OILRIG1HELI","OILRIG1DOCK","OILRIG1L1","OILRIG1L2","OILRIG1L3","OILRIG1L4"]},
   {name:"Грузовой корабль",codes:["CARGOBRIDGE","CARGODECK","CARGOSTERN","CARGOHOLD1","CARGOHOLD2"]},
   {name:"Аванпост",codes:["COMPOUNDSTREET","COMPOUNDMUSIC","COMPOUNDCRUDE","COMPOUNDCHILL"]},
-  {name:"Паромный терминал",codes:["FERRYDOCK","FERRYPARKING","FERRYUTILITIES","FERRYLOGISTICS"]},
+  {name:"Паромный терминал",codes:["COBALT1","FERRYDOCK","FERRYPARKING","FERRYUTILITIES","FERRYLOGISTICS"]},
   {name:"Ракетная шахта",codes:["SILOEXIT1","SILOEXIT2","SILOMISSILE","SILOSHIPPING","SILOTOWER"]},
   {name:"Radtown",codes:["RADTOWNHOUSE","RADTOWNSBL","RADTOWNAPARTMENTS"]},
   {name:"Купол",codes:["DOME1","DOMETOP"]},
-  {name:"Бандитский лагерь",codes:["CASINO","TOWNWEAPONS"]},
+  {name:"Бандитский лагерь",codes:["AIRWOLF","CASINO","TOWNWEAPONS"]},
   {name:"Аэродром",codes:["AIRFIELDHELIPAD"]}
 ];
 const rustCameraVariableGroups=[
   {name:"Подводные лаборатории",codes:["AUXPOWER####","BRIG####","CANTINA####","CAPTAINQUARTER####","CLASSIFIED####","CREWQUARTERS####","HALLWAY####","INFIRMARY####","LAB####","LOCKERROOM####","OPERATIONS####","SECURITYHALL####","SPECTRE####","TECHCABINET####"]},
-  {name:"Заброшенная военная база",codes:["COMPOUND####","OUTDOOR####"]}
-];
-const rustCameraUnconfirmedGroups=[
-  {name:"Дополнительные коды (не подтверждены для всех серверов)",codes:["AIRWOLF","AIRFIELDGARAGE","COBALT1"]}
+  {name:"Заброшенная военная база",codes:["COMPOUND####"]},
+  {name:"Входы в тоннели поезда",codes:["OUTDOOR####"]}
 ];
 function renderRustCameras(){
   const root=$("rp-camera-groups");if(!root)return;
   const q=String($("rp-camera-search")?.value||"").trim().toLowerCase();
-  const groups=[...rustCameraGroups,...rustCameraVariableGroups,...rustCameraUnconfirmedGroups].map(group=>({...group,codes:group.codes.filter(code=>(group.name+" "+code).toLowerCase().includes(q))})).filter(group=>group.codes.length);
+  const groups=[...rustCameraGroups,...rustCameraVariableGroups].map(group=>({...group,codes:group.codes.filter(code=>(group.name+" "+code).toLowerCase().includes(q))})).filter(group=>group.codes.length);
   root.innerHTML=groups.length?groups.map(group=>'<section class="rp-camera-group"><h4>'+escapeHTML(group.name)+'</h4><p>'+group.codes.length+' '+(group.codes.length===1?'идентификатор':'идентификатора')+'</p><div class="rp-camera-codes">'+group.codes.map(code=>'<button type="button" class="rp-camera-code" onclick="copyRustCameraCode(\''+code+'\')">'+escapeHTML(code)+' <span>⧉</span></button>').join("")+'</div></section>').join(""):'<div class="rp-camera-empty">По этому запросу камеры не найдены.</div>';
 }
 function clearRustCameraSearch(){const input=$("rp-camera-search");if(input)input.value="";renderRustCameras();}
