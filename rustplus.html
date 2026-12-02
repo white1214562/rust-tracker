@@ -268,6 +268,21 @@ footer{background:#171321;border-top-color:#3a3150}
 .rp-event-filters button.active{background:linear-gradient(135deg,#9870d8,#7050ad);color:#fff}
 .rp-shop-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #493b60;border-radius:9px;background:#211b30;color:var(--muted);font-size:12px}
 .rp-shop-summary strong{color:#e1ceff;font-size:20px}
+
+/* Rust CCTV camera directory */
+.rp-camera-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:14px 0}
+.rp-camera-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rp-camera-group{background:#15121f;border:1px solid var(--border);border-radius:10px;padding:14px;min-width:0}
+.rp-camera-group h4{font-size:14px;margin-bottom:5px}
+.rp-camera-group p{font-size:11px;color:var(--muted);margin-bottom:10px}
+.rp-camera-codes{display:flex;flex-wrap:wrap;gap:7px}
+.rp-camera-code{display:inline-flex;align-items:center;gap:7px;padding:8px 9px;border:1px solid var(--border);border-radius:7px;background:#211b30;color:var(--text);font:700 11px ui-monospace,monospace;cursor:pointer}
+.rp-camera-code:hover{border-color:var(--orange);background:#302541}
+.rp-camera-code span{color:var(--green);font:900 12px Arial}
+.rp-camera-note{margin-top:12px;padding:11px 13px;background:#211b30;border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:11px;line-height:1.6}
+.rp-camera-empty{grid-column:1/-1;padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:8px}
+@media(max-width:650px){.rp-camera-groups{grid-template-columns:1fr}.rp-camera-tools{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -296,6 +311,7 @@ footer{background:#171321;border-top-color:#3a3150}
     <a href="#players">Игроки</a>
     <a href="#servers">Серверы</a>
     <a href="#rustplus">Rust+ Helper</a>
+    <a href="#rp-cameras">Камеры</a>
     <a href="#history">История</a>
   </nav>
 </header>
@@ -1000,6 +1016,41 @@ setInterval(()=>{
   }
 },60000);
 
+
+/* Rust CCTV camera codes */
+const rustCameraGroups=[
+  {name:"Большая нефтяная вышка",codes:["OILRIG2HELI","OILRIG2DOCK","OILRIG2EXHAUST","OILRIG2L1","OILRIG2L2","OILRIG2L3A","OILRIG2L3B","OILRIG2L4","OILRIG2L5","OILRIG2L6A","OILRIG2L6B","OILRIG2L6C","OILRIG2L6D"]},
+  {name:"Малая нефтяная вышка",codes:["OILRIG1HELI","OILRIG1DOCK","OILRIG1L1","OILRIG1L2","OILRIG1L3","OILRIG1L4"]},
+  {name:"Грузовой корабль",codes:["CARGOBRIDGE","CARGODECK","CARGOSTERN","CARGOHOLD1","CARGOHOLD2"]},
+  {name:"Аванпост",codes:["COMPOUNDSTREET","COMPOUNDMUSIC","COMPOUNDCRUDE","COMPOUNDCHILL"]},
+  {name:"Паромный терминал",codes:["FERRYDOCK","FERRYPARKING","FERRYUTILITIES","FERRYLOGISTICS"]},
+  {name:"Ракетная шахта",codes:["SILOEXIT1","SILOEXIT2","SILOMISSILE","SILOSHIPPING","SILOTOWER"]},
+  {name:"Radtown",codes:["RADTOWNHOUSE","RADTOWNSBL","RADTOWNAPARTMENTS"]},
+  {name:"Купол",codes:["DOME1","DOMETOP"]},
+  {name:"Бандитский лагерь",codes:["CASINO","TOWNWEAPONS"]},
+  {name:"Аэродром",codes:["AIRFIELDHELIPAD"]}
+];
+const rustCameraVariableGroups=[
+  {name:"Подводные лаборатории",codes:["AUXPOWER####","BRIG####","CANTINA####","CAPTAINQUARTER####","CLASSIFIED####","CREWQUARTERS####","HALLWAY####","INFIRMARY####","LAB####","LOCKERROOM####","OPERATIONS####","SECURITYHALL####","TECHCABINET####"]},
+  {name:"Заброшенная военная база",codes:["COMPOUND####","OUTDOOR####"]}
+];
+function renderRustCameras(){
+  const root=$("rp-camera-groups");if(!root)return;
+  const q=String($("rp-camera-search")?.value||"").trim().toLowerCase();
+  const groups=[...rustCameraGroups,...rustCameraVariableGroups].map(group=>({...group,codes:group.codes.filter(code=>(group.name+" "+code).toLowerCase().includes(q))})).filter(group=>group.codes.length);
+  root.innerHTML=groups.length?groups.map(group=>'<section class="rp-camera-group"><h4>'+escapeHTML(group.name)+'</h4><p>'+group.codes.length+' '+(group.codes.length===1?'идентификатор':'идентификатора')+'</p><div class="rp-camera-codes">'+group.codes.map(code=>'<button type="button" class="rp-camera-code" onclick="copyRustCameraCode(\''+code+'\')">'+escapeHTML(code)+' <span>⧉</span></button>').join("")+'</div></section>').join(""):'<div class="rp-camera-empty">По этому запросу камеры не найдены.</div>';
+}
+function clearRustCameraSearch(){const input=$("rp-camera-search");if(input)input.value="";renderRustCameras();}
+async function copyRustCameraCode(code){
+  const status=$("rp-camera-copy-status");
+  try{
+    await navigator.clipboard.writeText(code);
+    if(status){status.style.color="var(--green)";status.textContent="Скопировано: "+code;}
+  }catch{
+    if(status){status.style.color="var(--red)";status.textContent="Не удалось скопировать. Выдели код вручную: "+code;}
+  }
+}
+
 /* Rust+ события */
 
 function formatEventTime(value){
@@ -1104,7 +1155,7 @@ async function loadRustPlusEvents(filter=currentRustPlusEventFilter){
     const response=await fetch("/api/rustplus-events?limit=100",{cache:"no-store"});
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||"Ошибка загрузки событий");
-    const allEvents=(Array.isArray(data.events)?data.events:[]).filter(event=>{const type=String(event.event_type||"").toLowerCase();return !/oil.?rig|oilrig|crate|cargo/.test(type);}).slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+    const allEvents=(Array.isArray(data.events)?data.events:[]).filter(event=>{const type=String(event.event_type||"").toLowerCase();return !/oil.?rig|oilrig|crate|cargo/.test(type)&&!/^player_position$/.test(type);}).slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
     const shopEvents=allEvents.filter(isNewShopEvent);
     const count=$("rp-shop-count"); if(count)count.textContent=String(shopEvents.length);
     const events=filter==="shops"?shopEvents:allEvents;
@@ -1271,6 +1322,21 @@ async function loadRustPlusProfile(){
       <div class="rp-section-note">
         Страница получает только данные, которые опубликованы через API сайта. Текущий API отдаёт подключения и историю rustplus_events; отдельные статусы Worker, CompanionBridge и подтверждения Team Chat пока не передаются, поэтому сайт не будет показывать их как «онлайн» без реального источника.
       </div>
+      
+      <div class="panel" id="rp-cameras" style="margin-top:20px">
+        <h3>📹 КАМЕРЫ ВИДЕОНАБЛЮДЕНИЯ RUST</h3>
+        <p class="muted" style="margin:8px 0 12px">Коды камер для ввода в компьютерную станцию. Нажми на код, чтобы скопировать его.</p>
+        <div class="rp-camera-tools">
+          <input id="rp-camera-search" type="search" placeholder="Поиск монумента или кода..." oninput="renderRustCameras()">
+          <button type="button" class="secondary" onclick="clearRustCameraSearch()">СБРОСИТЬ</button>
+        </div>
+        <div id="rp-camera-groups" class="rp-camera-groups"></div>
+        <div class="rp-camera-note">
+          <strong>Важно:</strong> коды чувствительны к регистру. У подводных лабораторий и заброшенной военной базы часть идентификатора меняется от карты к карте — полный код нужно смотреть на самой локации. Некоторые дополнительные коды из сторонних списков могут быть спорными или зависеть от сервера.
+        </div>
+        <div id="rp-camera-copy-status" class="rp-hint" aria-live="polite"></div>
+      </div>
+
       <div class="panel" style="margin-top:20px">
         <h3>📡 ИСТОРИЯ СОБЫТИЙ RUST+</h3>
 
@@ -1288,6 +1354,7 @@ async function loadRustPlusProfile(){
       </div>
     `;
 
+    renderRustCameras();
     await loadRustPlusEvents();
     await loadRustPlusConnections();
 
