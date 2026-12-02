@@ -302,7 +302,7 @@ footer{background:#171321;border-top-color:#3a3150}
   </a>
   <nav>
     <a href="#players">Игроки</a>
-    <a href="#wiki">Rust Wiki</a>
+    <a href="wiki.html">Вики</a>
     <a href="#servers">Серверы</a>
     <a href="rustplus.html" target="_blank" rel="noopener">Rust+ Helper ↗</a>
     <a href="#history">История</a>
@@ -331,28 +331,7 @@ footer{background:#171321;border-top-color:#3a3150}
 </section>
 
 
-<section class="section" id="wiki">
-  <div class="wiki-hero">
-    <div class="wiki-kicker">База знаний · Rust</div>
-    <h2 class="wiki-title">RUST <span>WIKI</span></h2>
-    <p class="wiki-subtitle">Каталог предметов, ресурсов, оружия, построек и игровых механик Rust.</p>
-    <div class="wiki-search">
-      <span class="wiki-search-icon">⌕</span>
-      <input id="wikiSearch" type="search" placeholder="Поиск предметов Rust..." autocomplete="off" oninput="renderWikiItems()">
-    </div>
-    <div class="wiki-stats">
-      <div class="wiki-stat"><strong id="wikiItemCount">24</strong><span>предмета в каталоге</span></div>
-      <div class="wiki-stat"><strong id="wikiCategoryCount">8</strong><span>категорий</span></div>
-      <div class="wiki-stat"><strong>Поиск</strong><span>по названию и описанию</span></div>
-      <div class="wiki-stat"><strong>Rust</strong><span>справочник игрока</span></div>
-    </div>
-  </div>
-  <div class="wiki-heading"><h3>Категории</h3><button class="secondary wiki-reset" type="button" onclick="resetWikiFilter()">СБРОСИТЬ ФИЛЬТР</button></div>
-  <div class="wiki-categories" id="wikiCategories"></div>
-  <div class="wiki-heading"><h3 id="wikiItemsHeading">Популярные предметы</h3><span id="wikiResultsCount">24 предмета</span></div>
-  <div class="wiki-items" id="wikiItems"></div>
-  <div class="wiki-detail" id="wikiDetail" aria-live="polite"></div>
-</section>
+
 
 <section class="section" id="servers">
   <h2 class="section-title">ИГРОВЫЕ <span>СЕРВЕРЫ</span></h2>
