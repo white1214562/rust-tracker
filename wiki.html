@@ -19,7 +19,7 @@ main{max-width:1240px;margin:28px auto;padding:0 26px}.crumb{color:var(--muted);
 <header class="top"><a class="brand" href="index.html">RUST <span>HELPER</span></a><nav><a href="index.html">Главная</a><a href="rustplus.html">Rust+ Helper</a><a href="wiki.html">Вики</a></nav></header>
 <main>
 <div class="crumb">Rust Helper　›　База знаний　›　Rust Wiki</div>
-<section class="hero"><div class="kicker">База знаний · игровые данные</div><h1>RUST <span>WIKI</span></h1><p>Предметы, ресурсы, строительство и электричество. Карточки используют названия и данные из Rust Wiki Facepunch.</p><div class="search"><input id="search" type="search" placeholder="Поиск предмета..." oninput="renderItems()"></div><div class="stats"><div class="stat"><b id="itemCount">0</b><small>предметов в каталоге</small></div><div class="stat"><b id="categoryCount">0</b><small>категорий</small></div><div class="stat"><b>Facepunch</b><small>источник игровых данных</small></div></div></section>
+<section class="hero"><div class="kicker">База знаний · игровые данные</div><h1>RUST <span>WIKI</span></h1><p>Предметы, ресурсы, строительство и электричество. Каталог предметов с изображениями, shortname и ссылками на полные статьи Rust Wiki Facepunch.</p><div class="search"><input id="search" type="search" placeholder="Поиск предмета..." oninput="renderItems()"></div><div class="stats"><div class="stat"><b id="itemCount">0</b><small>предметов в каталоге</small></div><div class="stat"><b id="categoryCount">0</b><small>категорий</small></div><div class="stat"><b>Facepunch</b><small>источник игровых данных</small></div></div></section>
 <div class="heading"><h2>Категории</h2><button class="category" style="padding:8px 12px" onclick="resetFilters()">Сбросить</button></div>
 <div class="categories" id="categories"></div>
 <div class="heading"><h2 id="listTitle">Предметы</h2><span class="muted" id="resultCount"></span></div>
@@ -53,7 +53,7 @@ const items=[
 ];
 let active="all";
 const $=id=>document.getElementById(id);
-function imageUrl(item){return "https://files.facepunch.com/rust/item/"+item.slug+"_512.png";}
+function imageUrl(item){return "https://raw.githubusercontent.com/JustinJAG/RustIcons/main/icons/"+item.slug+".png";}
 function renderCategories(){
   $("categories").innerHTML=categories.map(c=>'<button class="category '+(active===c.id?'active':'')+'" onclick="setCategory(\''+c.id+'\')"><b>'+c.icon+'　'+c.name+'</b><small>'+items.filter(i=>i.category===c.id).length+' предметов</small></button>').join("");
 }
@@ -69,7 +69,7 @@ function renderItems(){
 function showItem(id){
  const i=items.find(x=>x.id===id);if(!i)return;
  const cat=categories.find(c=>c.id===i.category);
- $("detail").innerHTML='<div class="detail-head"><img src="'+imageUrl(i)+'" alt="'+i.name+'" onerror="this.style.visibility=\'hidden\'"><div><div class="kicker">'+cat.name+'</div><h2>'+i.name+'</h2><p>'+i.desc+'</p></div></div><div class="detail-grid"><div class="detail-box"><h3>Характеристики</h3><p>Размер стака: '+i.stack+'</p></div><div class="detail-box"><h3>Создание</h3><p>'+i.craft+'</p></div><div class="detail-box"><h3>Переработка</h3><p>'+i.recycle+'</p></div><div class="detail-box"><h3>Исследование</h3><p>'+i.research+'</p></div><div class="detail-box"><h3>Shortname</h3><p>'+i.id+'</p></div><div class="detail-box"><h3>Источник</h3><p>Rust Wiki · Facepunch</p></div></div>';
+ $("detail").innerHTML='<div class="detail-head"><img src="'+imageUrl(i)+'" alt="'+i.name+'" onerror="this.style.visibility=\'hidden\'"><div><div class="kicker">'+cat.name+'</div><h2>'+i.name+'</h2><p>'+i.desc+'</p></div></div><div class="detail-grid"><div class="detail-box"><h3>Shortname</h3><p>'+i.id+'</p></div><div class="detail-box"><h3>Категория</h3><p>'+cat.name+'</p></div><div class="detail-box"><h3>Источник</h3><p>Официальная Rust Wiki Facepunch</p></div></div><p class="source"><a href="'+i.source+'" target="_blank" rel="noopener">Открыть полную страницу предмета в Rust Wiki ↗</a></p>';
  $("detail").classList.add("open");$("detail").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 $("itemCount").textContent=items.length;$("categoryCount").textContent=categories.length;
