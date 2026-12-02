@@ -9,10 +9,23 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#202b4c 0,transparent 55%),var(--bg);color:var(--text);font:14px Inter,Segoe UI,Arial,sans-serif}
 a{color:inherit;text-decoration:none}.top{max-width:1240px;margin:auto;padding:20px 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1e293b}.brand{font-weight:900;letter-spacing:.4px}.brand span{color:var(--accent)}nav{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px}nav a:hover{color:#fff}
 main{max-width:1240px;margin:28px auto;padding:0 26px}.crumb{color:var(--muted);font-size:11px;margin-bottom:18px}.hero{padding:28px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,#141f35,#101728)}.kicker{font-size:10px;letter-spacing:2px;color:#a99cff;text-transform:uppercase}.hero h1{font-size:34px;margin:10px 0}.hero h1 span{color:#a99cff}.hero p{color:var(--muted);margin:0 0 18px}.search{display:flex;gap:10px}.search input{width:100%;padding:13px 15px;border:1px solid #34435f;border-radius:8px;background:#0b1220;color:var(--text);outline:none}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.stat{border-top:1px solid var(--line);padding-top:12px}.stat b{display:block;font-size:18px}.stat small{color:var(--muted)}
-.heading{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}.heading h2{font-size:17px;margin:0}.muted{color:var(--muted)}.categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.category{padding:15px;text-align:left;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);cursor:pointer}.category.active,.category:hover{border-color:var(--accent);background:#1a2038}.category b{display:block;margin-bottom:5px}.category small{color:var(--muted)}
-.items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.item{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);cursor:pointer;min-width:0}.item:hover,.item.active{border-color:var(--accent);background:var(--panel2)}.item img{width:58px;height:58px;object-fit:contain;background:#0b1220;border:1px solid #26344c;border-radius:8px;padding:4px;flex:none}.item b{display:block;font-size:12px}.item small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
-.detail{display:none;margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.detail.open{display:block}.detail-head{display:flex;align-items:center;gap:18px;margin-bottom:18px}.detail-head img{width:104px;height:104px;object-fit:contain;background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:8px}.detail h2{margin:0 0 8px;font-size:24px}.detail p{color:#aab6ca;line-height:1.6;margin:0}.detail-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}.detail-tab{padding:9px 14px;border:1px solid var(--line);border-radius:7px;background:#0d1525;color:var(--muted);cursor:pointer}.detail-tab.active,.detail-tab:hover{background:#202541;border-color:var(--accent);color:#fff}.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.detail-box{background:#0d1525;border:1px solid var(--line);border-radius:8px;padding:12px}.detail-box h3{font-size:11px;color:#a99cff;margin:0 0 8px;text-transform:uppercase;letter-spacing:1px}.detail-box p{font-size:12px;color:var(--text);white-space:pre-line}.source{font-size:11px;color:var(--muted);margin-top:18px}.empty{grid-column:1/-1;padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}.footer{margin:34px 0 20px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.6}
-@media(max-width:800px){.categories,.items{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.top{align-items:flex-start;gap:12px;flex-direction:column}main{padding:0 14px}.hero{padding:20px}.hero h1{font-size:26px}.stats{grid-template-columns:1fr 1fr}.categories,.items{grid-template-columns:1fr}.detail-head{align-items:flex-start}.detail-head img{width:76px;height:76px}.detail-grid{grid-template-columns:1fr}}
+.heading{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}.heading h2{font-size:17px;margin:0}.muted{color:var(--muted)}.categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.category{padding:13px;text-align:left;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);cursor:pointer}.category.active,.category:hover{border-color:var(--accent);background:#1a2038}.category b{display:block;margin-bottom:5px}.category small{color:var(--muted)}
+.items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.item{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);cursor:pointer;min-width:0}.item:hover,.item.active{border-color:var(--accent);background:var(--panel2)}.item img{width:52px;height:52px;object-fit:contain;background:#0b1220;border:1px solid #26344c;border-radius:8px;padding:4px;flex:none}.item b{display:block;font-size:12px}.item small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.detail{display:none;margin-top:24px;padding:0;border:0;background:transparent}.detail.open{display:block}
+.article-crumb{font-size:11px;color:var(--muted);margin:0 0 20px}
+.article-top{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:18px;align-items:start}
+.article-main{min-width:0}.article-main h2{font-size:30px;line-height:1.15;margin:8px 0 10px;font-weight:850}
+.article-badge{display:inline-block;padding:5px 9px;border:1px solid #4c3d70;border-radius:5px;background:#211b37;color:#c7b6ff;font-size:9px;font-weight:800;letter-spacing:1px}
+.article-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:18px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(110deg,#151f33,#111a2b);overflow:hidden}
+.article-facts>div{padding:13px 14px;border-right:1px solid rgba(255,255,255,.035);min-width:0}.article-facts small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px;margin-bottom:7px}.article-facts b{display:block;font-size:14px;overflow-wrap:anywhere}.article-facts .shortname{font-size:11px;color:#a9baff}
+.article-image{height:190px;border:1px solid var(--line);border-radius:8px;background:#111a2b;display:flex;align-items:center;justify-content:center;padding:12px}.article-image img{width:100%;height:100%;object-fit:contain}
+.article-tabs{display:flex;gap:0;margin:24px 0 14px;border:1px solid var(--line);border-radius:8px;overflow:hidden;width:max-content;max-width:100%;background:#111a2b}
+.article-tab{padding:10px 16px;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}.article-tab:last-child{border-right:0}.article-tab.active,.article-tab:hover{background:#4b8fe8;color:#fff}
+.article-panel{border:1px solid var(--line);border-radius:9px;background:#111a2b;overflow:hidden}.article-panel-title{padding:14px 16px;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:1.5px;color:#aab6ca;font-weight:800}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:18px 16px}.guide-block h3{font-size:12px;margin:0 0 8px;color:#e8edf7}.guide-block p{font-size:11px;line-height:1.65;color:#aab6ca;white-space:pre-line;margin:0}
+.source{font-size:11px;color:var(--muted);margin-top:16px}
+.empty{grid-column:1/-1;padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}.footer{margin:34px 0 20px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:900px){.categories,.items{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.article-top{grid-template-columns:1fr}.article-image{width:190px;height:160px}.article-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-grid{grid-template-columns:1fr}.categories,.items{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.top{align-items:flex-start;gap:12px;flex-direction:column}main{padding:0 14px}.hero{padding:20px}.hero h1{font-size:26px}.stats{grid-template-columns:1fr 1fr}.categories,.items{grid-template-columns:1fr}.detail-head{align-items:flex-start}.detail-head img{width:76px;height:76px}.detail-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -67,18 +80,38 @@ function renderItems(){
  $("listTitle").textContent=q?"Результаты поиска":active==="all"?"Предметы":categories.find(c=>c.id===active).name;
 }
 function setDetailTab(tab,id){
- document.querySelectorAll(".detail-tab").forEach(button=>button.classList.toggle("active",button.dataset.tab===tab));
+ document.querySelectorAll(".article-tab").forEach(button=>button.classList.toggle("active",button.dataset.tab===tab));
  const item=items.find(x=>x.id===id);if(!item)return;
- const content=$("detailTabContent");
- if(tab==="craft")content.innerHTML='<div class="detail-box"><h3>Создание</h3><p>'+escapeHTML(item.craft||"Нет данных в каталоге.")+'</p></div><div class="detail-box"><h3>Исследование</h3><p>'+escapeHTML(item.research||"Не указано")+'</p></div>';
- else if(tab==="recycle")content.innerHTML='<div class="detail-box"><h3>Переработка</h3><p>'+escapeHTML(item.recycle||"Нет данных в каталоге.")+'</p></div>';
- else content.innerHTML='<div class="detail-box"><h3>Размер стака</h3><p>'+escapeHTML(item.stack||"Не указан")+'</p></div><div class="detail-box"><h3>Shortname</h3><p>'+escapeHTML(item.id)+'</p></div><div class="detail-box"><h3>Категория</h3><p>'+escapeHTML(categories.find(c=>c.id===item.category)?.name||"Другое")+'</p></div>';
+ const content=$("articleContent");
+ const box=(title,body)=>'<section class="guide-block"><h3>'+title+'</h3><p>'+escapeHTML(body||"В каталоге пока нет подтверждённых данных.")+'</p></section>';
+ if(tab==="craft"){
+   content.innerHTML='<div class="guide-grid">'+box("Рецепт создания",item.craft)+box("Исследование",item.research)+'</div>';
+ }else if(tab==="recycle"){
+   content.innerHTML='<div class="guide-grid">'+box("Переработка",item.recycle)+box("Что получается",item.recycle)+'</div>';
+ }else{
+   content.innerHTML='<div class="guide-grid">'+box("Описание",item.desc)+box("Основная информация","Shortname: "+item.id+"\nРазмер стака: "+(item.stack||"не указан"))+'</div>';
+ }
 }
 function showItem(id){
  const i=items.find(x=>x.id===id);if(!i)return;
  const cat=categories.find(c=>c.id===i.category)||{name:"Другое"};
- $("detail").innerHTML='<div class="detail-head"><img src="'+imageUrl(i)+'" alt="'+escapeHTML(i.name)+'" onerror="this.style.visibility=\'hidden\'"><div><div class="kicker">'+escapeHTML(cat.name)+'</div><h2>'+escapeHTML(i.name)+'</h2><p>'+escapeHTML(i.desc)+'</p></div></div><div class="detail-tabs"><button class="detail-tab active" data-tab="overview" onclick="setDetailTab(\'overview\',\''+i.id+'\')">Обзор</button><button class="detail-tab" data-tab="craft" onclick="setDetailTab(\'craft\',\''+i.id+'\')">Создание</button><button class="detail-tab" data-tab="recycle" onclick="setDetailTab(\'recycle\',\''+i.id+'\')">Переработка</button></div><div class="detail-grid" id="detailTabContent"></div><p class="source"><a href="'+i.source+'" target="_blank" rel="noopener">Открыть полную страницу предмета в Rust Wiki Facepunch ↗</a></p>';
- $("detail").classList.add("open");setDetailTab("overview",i.id);$("detail").scrollIntoView({behavior:"smooth",block:"nearest"});
+ $("detail").innerHTML=
+ '<div class="article-crumb">Rust Helper　›　Rust Wiki　›　'+escapeHTML(cat.name)+'　›　'+escapeHTML(i.name)+'</div>'+
+ '<div class="article-top"><div class="article-main">'+
+ '<div class="kicker">'+escapeHTML(cat.name)+'</div><h2>'+escapeHTML(i.name).toUpperCase()+'</h2>'+
+ '<span class="article-badge">'+escapeHTML(cat.name.toUpperCase())+'</span>'+
+ '<div class="article-facts">'+
+ '<div><small>РАЗМЕР СТАКА</small><b>'+escapeHTML(i.stack||"—")+'</b></div>'+
+ '<div><small>КАТЕГОРИЯ</small><b>'+escapeHTML(cat.name)+'</b></div>'+
+ '<div><small>SHORTNAME</small><b class="shortname">'+escapeHTML(i.id)+'</b></div>'+
+ '<div><small>ТИП</small><b>Предмет Rust</b></div>'+
+ '</div></div><div class="article-image"><img src="'+imageUrl(i)+'" alt="'+escapeHTML(i.name)+'" onerror="this.style.visibility=\'hidden\'"></div></div>'+
+ '<div class="article-tabs"><button class="article-tab active" data-tab="overview" onclick="setDetailTab(\'overview\',\''+i.id+'\')">Обзор</button>'+
+ '<button class="article-tab" data-tab="craft" onclick="setDetailTab(\'craft\',\''+i.id+'\')">Создание</button>'+
+ '<button class="article-tab" data-tab="recycle" onclick="setDetailTab(\'recycle\',\''+i.id+'\')">Переработка</button></div>'+
+ '<div class="article-panel"><div class="article-panel-title">ГАЙД</div><div id="articleContent"></div></div>'+
+ '<p class="source"><a href="'+i.source+'" target="_blank" rel="noopener">Открыть полную страницу предмета в Rust Wiki Facepunch ↗</a></p>';
+ $("detail").classList.add("open");setDetailTab("overview",i.id);$("detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("itemCount").textContent=items.length;$("categoryCount").textContent=categories.length;
 renderCategories();renderItems();
