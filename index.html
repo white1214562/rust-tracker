@@ -245,6 +245,37 @@ footer{background:#171321;border-top-color:#3a3150}
 .brand-wordmark b{color:#c7a8ff;font-weight:900}
 @media(max-width:520px){.brand-mark{width:35px;height:35px}.brand-wordmark{font-size:17px;letter-spacing:1px}}
 
+
+/* Rust Wiki catalog */
+.wiki-hero{padding:24px;border:1px solid var(--border);border-radius:15px;background:linear-gradient(135deg,#211b30,#15121f);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.wiki-kicker{font-size:10px;letter-spacing:2px;font-weight:900;color:var(--muted);text-transform:uppercase}
+.wiki-title{font-size:clamp(25px,4vw,38px);font-weight:950;margin-top:8px}
+.wiki-title span{color:var(--green)}
+.wiki-subtitle{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.6}
+.wiki-search{position:relative;margin-top:19px}
+.wiki-search input{padding:15px 16px 15px 44px;background:#12101a;border-color:#493b60}
+.wiki-search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:19px}
+.wiki-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border-top:1px solid var(--border);padding-top:15px;gap:10px}
+.wiki-stat{min-width:0}.wiki-stat strong{display:block;font-size:21px;color:var(--text)}.wiki-stat span{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.wiki-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:23px 0 12px}
+.wiki-heading h3{font-size:16px}.wiki-heading span{font-size:10px;color:var(--muted);text-transform:uppercase}
+.wiki-categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.wiki-category{display:flex;align-items:center;gap:10px;min-width:0;text-align:left;padding:12px;background:#191525;border:1px solid var(--border);border-radius:9px;color:var(--text);box-shadow:none;transition:.18s}
+.wiki-category:hover,.wiki-category.active{background:#29203b;border-color:#8d70bb;transform:translateY(-1px)}
+.wiki-category-icon{width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;border-radius:8px;background:#302541;font-size:19px}
+.wiki-category b{display:block;font-size:11px;line-height:1.3}.wiki-category small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.wiki-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.wiki-item{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;text-align:left;background:#191525;border:1px solid var(--border);border-radius:9px;color:var(--text);box-shadow:none}
+.wiki-item:hover{background:#29203b;border-color:#8d70bb;transform:translateY(-1px)}
+.wiki-item-icon{width:38px;height:38px;flex-shrink:0;display:grid;place-items:center;border-radius:8px;background:#302541;font-size:21px}
+.wiki-item b{display:block;font-size:11px;line-height:1.35}.wiki-item small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.wiki-detail{margin-top:12px;padding:16px;border:1px solid var(--border);border-radius:10px;background:#211b30;display:none}
+.wiki-detail.open{display:block}.wiki-detail h4{font-size:16px;margin-bottom:7px}.wiki-detail p{font-size:12px;color:var(--muted);line-height:1.65}
+.wiki-empty{grid-column:1/-1;padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:9px}
+.wiki-reset{padding:7px 10px;font-size:10px}
+@media(max-width:900px){.wiki-categories{grid-template-columns:repeat(3,minmax(0,1fr))}.wiki-items{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.wiki-hero{padding:17px}.wiki-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.wiki-items{grid-template-columns:repeat(2,minmax(0,1fr))}.wiki-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}}
+
 </style>
 </head>
 
@@ -271,6 +302,7 @@ footer{background:#171321;border-top-color:#3a3150}
   </a>
   <nav>
     <a href="#players">Игроки</a>
+    <a href="#wiki">Rust Wiki</a>
     <a href="#servers">Серверы</a>
     <a href="rustplus.html" target="_blank" rel="noopener">Rust+ Helper ↗</a>
     <a href="#history">История</a>
@@ -296,6 +328,30 @@ footer{background:#171321;border-top-color:#3a3150}
     <div class="feature"><h3>Статистика Rust</h3><p>Часы и доступные игровые показатели Steam.</p></div>
     <div class="feature"><h3>Реальные серверы</h3><p>Онлайн, карты, страны, вайпы и адреса подключения.</p></div>
   </div>
+</section>
+
+
+<section class="section" id="wiki">
+  <div class="wiki-hero">
+    <div class="wiki-kicker">База знаний · Rust</div>
+    <h2 class="wiki-title">RUST <span>WIKI</span></h2>
+    <p class="wiki-subtitle">Каталог предметов, ресурсов, оружия, построек и игровых механик Rust.</p>
+    <div class="wiki-search">
+      <span class="wiki-search-icon">⌕</span>
+      <input id="wikiSearch" type="search" placeholder="Поиск предметов Rust..." autocomplete="off" oninput="renderWikiItems()">
+    </div>
+    <div class="wiki-stats">
+      <div class="wiki-stat"><strong id="wikiItemCount">24</strong><span>предмета в каталоге</span></div>
+      <div class="wiki-stat"><strong id="wikiCategoryCount">8</strong><span>категорий</span></div>
+      <div class="wiki-stat"><strong>Поиск</strong><span>по названию и описанию</span></div>
+      <div class="wiki-stat"><strong>Rust</strong><span>справочник игрока</span></div>
+    </div>
+  </div>
+  <div class="wiki-heading"><h3>Категории</h3><button class="secondary wiki-reset" type="button" onclick="resetWikiFilter()">СБРОСИТЬ ФИЛЬТР</button></div>
+  <div class="wiki-categories" id="wikiCategories"></div>
+  <div class="wiki-heading"><h3 id="wikiItemsHeading">Популярные предметы</h3><span id="wikiResultsCount">24 предмета</span></div>
+  <div class="wiki-items" id="wikiItems"></div>
+  <div class="wiki-detail" id="wikiDetail" aria-live="polite"></div>
 </section>
 
 <section class="section" id="servers">
@@ -948,6 +1004,78 @@ function resetFilters(){
   currentPage=1;
   loadServers();
 }
+
+
+/* Rust Wiki: searchable local catalog */
+const rustWikiCategories=[
+  {id:"weapons",name:"Оружие",icon:"⚔️"},
+  {id:"ammo",name:"Боеприпасы",icon:"🎯"},
+  {id:"building",name:"Строительство",icon:"🧱"},
+  {id:"resources",name:"Ресурсы",icon:"🪨"},
+  {id:"components",name:"Компоненты",icon:"⚙️"},
+  {id:"tools",name:"Инструменты",icon:"🔧"},
+  {id:"medical",name:"Медицина",icon:"💊"},
+  {id:"electricity",name:"Электрика",icon:"⚡"}
+];
+const rustWikiItems=[
+  {name:"Штурмовая винтовка",category:"weapons",icon:"🔫",desc:"Автоматическое оружие для боя на средней дистанции. Использует винтовочные патроны 5.56 мм."},
+  {name:"MP5A4",category:"weapons",icon:"🔫",desc:"Пистолет-пулемёт для ближнего и среднего боя."},
+  {name:"Револьвер",category:"weapons",icon:"🔫",desc:"Простое огнестрельное оружие для ранней стадии развития."},
+  {name:"Дробовик",category:"weapons",icon:"💥",desc:"Оружие ближнего боя, использующее дробовые патроны."},
+  {name:"Патроны 5.56 мм",category:"ammo",icon:"🟡",desc:"Боеприпасы для штурмовой винтовки и ряда других видов оружия."},
+  {name:"Пистолетные патроны",category:"ammo",icon:"🟠",desc:"Боеприпасы для пистолетов и пистолетов-пулемётов."},
+  {name:"Дробь 12 калибра",category:"ammo",icon:"⚪",desc:"Боеприпас для дробовиков."},
+  {name:"Дерево",category:"resources",icon:"🪵",desc:"Базовый строительный ресурс. Добывается с деревьев и используется в постройках и крафте."},
+  {name:"Камень",category:"resources",icon:"🪨",desc:"Основной ресурс для каменных строительных блоков и различных рецептов."},
+  {name:"Металлические фрагменты",category:"resources",icon:"🔩",desc:"Переработанный металл для инструментов, оружия, дверей и построек."},
+  {name:"Сера",category:"resources",icon:"🟡",desc:"Ресурс для производства пороха и взрывчатых предметов."},
+  {name:"Ткань",category:"resources",icon:"🧵",desc:"Материал для бинтов, одежды и других предметов."},
+  {name:"Шестерни",category:"components",icon:"⚙️",desc:"Компонент, который можно получить при переработке или найти в ящиках."},
+  {name:"Металлическая труба",category:"components",icon:"🧰",desc:"Компонент для создания оружия и других предметов."},
+  {name:"Пружина",category:"components",icon:"🌀",desc:"Компонент, используемый в рецептах некоторых видов оружия."},
+  {name:"Корпус полуавтомата",category:"components",icon:"🔩",desc:"Компонент для крафта ряда видов оружия."},
+  {name:"Кирка",category:"tools",icon:"⛏️",desc:"Инструмент для добычи камня, руды и других ресурсов."},
+  {name:"Топор",category:"tools",icon:"🪓",desc:"Инструмент для рубки деревьев и добычи древесины."},
+  {name:"Аптечка",category:"medical",icon:"🩺",desc:"Медицинский предмет для восстановления здоровья."},
+  {name:"Шприц",category:"medical",icon:"💉",desc:"Медицинский предмет, восстанавливающий здоровье и дающий кратковременный эффект."},
+  {name:"Бинт",category:"medical",icon:"🩹",desc:"Предмет первой помощи для остановки кровотечения и восстановления здоровья."},
+  {name:"Автоматическая турель",category:"electricity",icon:"🛡️",desc:"Автоматическое оборонительное устройство базы. Для работы требуется питание."},
+  {name:"Электрический разветвитель",category:"electricity",icon:"🔌",desc:"Позволяет распределять входящее электричество на несколько выходов."},
+  {name:"Большая печь",category:"building",icon:"🔥",desc:"Печь для переплавки руды и приготовления материалов в больших объёмах."}
+];
+let activeWikiCategory="all";
+function renderWikiCategories(){
+  const el=$("wikiCategories");if(!el)return;
+  const counts=Object.fromEntries(rustWikiCategories.map(c=>[c.id,rustWikiItems.filter(i=>i.category===c.id).length]));
+  el.innerHTML=rustWikiCategories.map(c=>'<button type="button" class="wiki-category '+(activeWikiCategory===c.id?'active':'')+'" onclick="setWikiCategory(\''+c.id+'\')"><span class="wiki-category-icon">'+c.icon+'</span><span><b>'+c.name+'</b><small>'+counts[c.id]+' предметов</small></span></button>').join("");
+}
+function setWikiCategory(id){
+  activeWikiCategory=activeWikiCategory===id?"all":id;
+  renderWikiCategories();renderWikiItems();
+}
+function resetWikiFilter(){
+  activeWikiCategory="all";const search=$("wikiSearch");if(search)search.value="";
+  const detail=$("wikiDetail");if(detail){detail.classList.remove("open");detail.innerHTML="";}
+  renderWikiCategories();renderWikiItems();
+}
+function showWikiItem(index){
+  const item=rustWikiItems[index],detail=$("wikiDetail");if(!item||!detail)return;
+  const category=rustWikiCategories.find(c=>c.id===item.category);
+  detail.innerHTML='<h4>'+item.icon+' '+escapeHTML(item.name)+'</h4><p><strong>Категория:</strong> '+escapeHTML(category?category.name:"Другое")+'<br>'+escapeHTML(item.desc)+'</p>';
+  detail.classList.add("open");
+}
+function renderWikiItems(){
+  const list=$("wikiItems");if(!list)return;
+  const q=String($("wikiSearch")?.value||"").trim().toLowerCase();
+  const filtered=rustWikiItems.map((item,index)=>({...item,index})).filter(item=>(activeWikiCategory==="all"||item.category===activeWikiCategory)&&(!q||(item.name+" "+item.desc+" "+(rustWikiCategories.find(c=>c.id===item.category)?.name||"")).toLowerCase().includes(q)));
+  const heading=$("wikiItemsHeading");if(heading)heading.textContent=q?"Результаты поиска":activeWikiCategory==="all"?"Популярные предметы":rustWikiCategories.find(c=>c.id===activeWikiCategory)?.name||"Предметы";
+  const count=$("wikiResultsCount");if(count)count.textContent=filtered.length+" предметов";
+  list.innerHTML=filtered.length?filtered.map(item=>'<button type="button" class="wiki-item" onclick="showWikiItem('+item.index+')"><span class="wiki-item-icon">'+item.icon+'</span><span><b>'+escapeHTML(item.name)+'</b><small>'+escapeHTML(rustWikiCategories.find(c=>c.id===item.category)?.name||"Другое")+'</small></span></button>').join(""):'<div class="wiki-empty">Ничего не найдено. Попробуй изменить запрос или категорию.</div>';
+}
+
+/* Инициализация Rust Wiki */
+renderWikiCategories();
+renderWikiItems();
 
 /* Поиск по Enter */
 
