@@ -488,6 +488,18 @@ footer{background:#171321;border-top-color:#3a3150}
 .wiki-article-tab{padding:10px 16px;border:0;border-right:1px solid var(--wiki-line);border-radius:0;background:transparent;color:var(--wiki-muted);font-size:12px;font-weight:700;cursor:pointer}.wiki-article-tab:last-child{border-right:0}.wiki-article-tab.wiki-active,.wiki-article-tab:hover{background:#4b8fe8;color:#fff}
 .wiki-article-panel{border:1px solid var(--wiki-line);border-radius:9px;background:#111a2b;overflow:hidden}.wiki-article-panel-title{padding:14px 16px;border-bottom:1px solid var(--wiki-line);font-size:10px;letter-spacing:1.5px;color:#aab6ca;font-weight:800}
 .wiki-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:18px 16px}.wiki-guide-block h3{font-size:12px;margin:0 0 8px;color:#e8edf7}.wiki-guide-block p{font-size:11px;line-height:1.65;color:#aab6ca;white-space:pre-line;margin:0}
+.wiki-article-tabs{overflow-x:auto;scrollbar-width:thin}
+.wiki-article-tab{white-space:nowrap;flex:0 0 auto;padding:10px 14px}
+.wiki-tab-empty{padding:28px 20px;text-align:center;color:#aaa0ba;font-size:12px;line-height:1.7}
+.wiki-loot-wrap{width:100%;overflow-x:auto}
+.wiki-loot-table{width:100%;min-width:520px;border-collapse:collapse;background:#171321;color:#e9e1f5;font-size:12px}
+.wiki-loot-table th{padding:13px 15px;text-align:left;color:#d9c8f5;font-weight:800;border-bottom:1px solid #3a3150;background:#1d172b}
+.wiki-loot-table td{padding:13px 15px;border-bottom:1px solid rgba(255,255,255,.045);color:#c7b6dc}
+.wiki-loot-table tbody tr:hover{background:#211a30}
+.wiki-skins-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;padding:16px}
+.wiki-skin-card{min-height:110px;padding:12px;border:1px solid #3a3150;border-radius:8px;background:#191525;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center}
+.wiki-skin-card img{width:72px;height:72px;object-fit:contain}
+.wiki-skin-card b{font-size:11px;color:#e9e1f5}
 .wiki-source{font-size:11px;color:var(--wiki-muted);margin-top:16px}
 .wiki-empty{grid-column:1/-1;padding:25px;text-align:center;color:var(--wiki-muted);border:1px dashed var(--wiki-line);border-radius:10px}.wiki-footer{margin:34px 0 20px;padding-top:16px;border-top:1px solid var(--wiki-line);color:var(--wiki-muted);font-size:11px;line-height:1.6}
 @media(max-width:900px){.wiki-categories,.wiki-items{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.wiki-article-top{grid-template-columns:1fr}.wiki-article-image{width:190px;height:160px}.wiki-article-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.wiki-guide-grid{grid-template-columns:1fr}.wiki-categories,.wiki-items{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.wiki-hero{padding:20px}.wiki-hero h1{font-size:26px}.wiki-stats{grid-template-columns:1fr 1fr}.wiki-categories,.wiki-items{grid-template-columns:1fr}.wiki-detail-head{align-items:flex-start}.wiki-detail-head img{width:76px;height:76px}.wiki-detail-grid{grid-template-columns:1fr}}
@@ -763,13 +775,33 @@ function wikiSetDetailTab(tab,id){
  document.querySelectorAll("#wiki-encyclopedia .wiki-article-tab").forEach(button=>button.classList.toggle("wiki-active",button.dataset.tab===tab));
  const item=items.find(x=>x.id===id);if(!item)return;
  const content=$("articleContent");
- const box=(title,body)=>'<section class="wiki-guide-block"><h3>'+title+'</h3><p>'+escapeHTML(body||"Для этого предмета источник не указывает подтверждённые данные.")+'</p></section>';
- if(tab==="craft"){
-   content.innerHTML='<div class="wiki-guide-grid">'+box("Материалы и рецепт",item.craft)+box("Исследование и чертёж",item.research)+'</div>';
+ const title=$("wiki-articlePanelTitle");
+ const titles={overview:"ОБЗОР",loot:"LOOT",craft:"CRAFT",blueprint:"BLUEPRINT",repair:"REPAIR",recycle:"RECYCLING",durability:"DURABILITY",skins:"SKINS",tips:"TIPS"};
+ if(title)title.textContent=titles[tab]||"ИНФОРМАЦИЯ";
+ const box=(heading,body)=>'<section class="wiki-guide-block"><h3>'+escapeHTML(heading)+'</h3><p>'+escapeHTML(body||"Подтверждённые данные для этого предмета пока не внесены.")+'</p></section>';
+ const empty=(message)=>'<div class="wiki-tab-empty">'+escapeHTML(message)+'</div>';
+ if(tab==="loot"){
+   const rows=Array.isArray(item.loot)?item.loot:[];
+   content.innerHTML=rows.length
+    ? '<div class="wiki-loot-wrap"><table class="wiki-loot-table"><thead><tr><th>Container</th><th>Condition</th><th>Amount</th><th>Chance</th></tr></thead><tbody>'+rows.map(row=>'<tr><td>'+escapeHTML(row.container||"—")+'</td><td>'+escapeHTML(row.condition||"—")+'</td><td>'+escapeHTML(row.amount||"—")+'</td><td>'+escapeHTML(row.chance||"—")+'</td></tr>').join("")+'</tbody></table></div>'
+    : empty("Таблица выпадения для этого предмета ещё не заполнена. Здесь будут показаны контейнеры, состояние, количество и шанс только при наличии проверенных данных.");
+ }else if(tab==="craft"){
+   content.innerHTML='<div class="wiki-guide-grid">'+box("Материалы и рецепт",item.craft)+box("Время и верстак",item.craftTime||item.workbench||"Не указано в проверенных данных")+'</div>';
+ }else if(tab==="blueprint"){
+   content.innerHTML='<div class="wiki-guide-grid">'+box("Исследование и чертёж",item.research)+box("Тип чертежа",item.blueprint||"Не указано в проверенных данных")+'</div>';
+ }else if(tab==="repair"){
+   content.innerHTML='<div class="wiki-guide-grid">'+box("Ремонт",item.repair)+box("Необходимые материалы",item.repairMaterials||"Не указаны в проверенных данных")+'</div>';
  }else if(tab==="recycle"){
    content.innerHTML='<div class="wiki-guide-grid">'+box("Выход переработки",item.recycle)+box("Размер стака",item.stack)+'</div>';
  }else if(tab==="durability"){
-   content.innerHTML='<div class="wiki-guide-grid">'+box("Прочность (HP)",item.hp||"Нет подтверждённых данных")+box("Износ / распад",item.decay||"Не указан в проверенном источнике")+box("Ремонт",item.repair||"Нет подтверждённых данных")+box("Дополнительные параметры",item.power||"Нет дополнительных параметров")+'</div>';
+   content.innerHTML='<div class="wiki-guide-grid">'+box("Прочность (HP)",item.hp)+box("Износ / распад",item.decay)+box("Дополнительные параметры",item.power||"Не указаны")+'</div>';
+ }else if(tab==="skins"){
+   const skins=Array.isArray(item.skins)?item.skins:[];
+   content.innerHTML=skins.length
+    ? '<div class="wiki-skins-grid">'+skins.map(skin=>'<div class="wiki-skin-card">'+(skin.image?'<img src="'+escapeHTML(safeHttpUrl(skin.image))+'" alt="">':"")+'<b>'+escapeHTML(skin.name||"Скин")+'</b></div>').join("")+'</div>'
+    : empty("Список скинов для этого предмета пока не добавлен.");
+ }else if(tab==="tips"){
+   content.innerHTML='<div class="wiki-guide-grid">'+box("Советы",item.tips||"Советы для этого предмета ещё не добавлены.")+box("Описание",item.desc)+'</div>';
  }else{
    content.innerHTML='<div class="wiki-guide-grid">'+box("Описание",item.desc)+box("Основная информация","Shortname: "+item.id+"\nРазмер стака: "+(item.stack||"не указан"))+'</div>';
  }
@@ -788,10 +820,17 @@ function wikiShowItem(id){
  '<div><small>SHORTNAME</small><b class="wiki-shortname">'+escapeHTML(i.id)+'</b></div>'+
  '<div><small>ТИП</small><b>Предмет Rust</b></div>'+
  '</div></div><div class="wiki-article-image"><img src="'+imageUrl(i)+'" alt="'+escapeHTML(i.name)+'" onerror="this.style.visibility=\'hidden\'"></div></div>'+
- '<div class="wiki-article-tabs"><button class="wiki-article-tab wiki-active" data-tab="overview" onclick="wikiSetDetailTab(\'overview\',\''+i.id+'\')">Обзор</button>'+
- '<button class="wiki-article-tab" data-tab="craft" onclick="wikiSetDetailTab(\'craft\',\''+i.id+'\')">Создание</button>'+
- '<button class="wiki-article-tab" data-tab="recycle" onclick="wikiSetDetailTab(\'recycle\',\''+i.id+'\')">Переработка</button><button class="wiki-article-tab" data-tab="durability" onclick="wikiSetDetailTab(\'durability\',\''+i.id+'\')">Прочность</button></div>'+
- '<div class="wiki-article-panel"><div class="wiki-article-panel-title">ГАЙД</div><div id="wiki-articleContent"></div></div>'+
+ '<div class="wiki-article-tabs">'+
+ '<button class="wiki-article-tab wiki-active" data-tab="overview" onclick="wikiSetDetailTab(\'overview\',\''+i.id+'\')">Обзор</button>'+
+ '<button class="wiki-article-tab" data-tab="loot" onclick="wikiSetDetailTab(\'loot\',\''+i.id+'\')">Loot</button>'+
+ '<button class="wiki-article-tab" data-tab="craft" onclick="wikiSetDetailTab(\'craft\',\''+i.id+'\')">Craft</button>'+
+ '<button class="wiki-article-tab" data-tab="blueprint" onclick="wikiSetDetailTab(\'blueprint\',\''+i.id+'\')">Blueprint</button>'+
+ '<button class="wiki-article-tab" data-tab="repair" onclick="wikiSetDetailTab(\'repair\',\''+i.id+'\')">Repair</button>'+
+ '<button class="wiki-article-tab" data-tab="recycle" onclick="wikiSetDetailTab(\'recycle\',\''+i.id+'\')">Recycling</button>'+
+ '<button class="wiki-article-tab" data-tab="durability" onclick="wikiSetDetailTab(\'durability\',\''+i.id+'\')">Durability</button>'+
+ '<button class="wiki-article-tab" data-tab="skins" onclick="wikiSetDetailTab(\'skins\',\''+i.id+'\')">Skins</button>'+
+ '<button class="wiki-article-tab" data-tab="tips" onclick="wikiSetDetailTab(\'tips\',\''+i.id+'\')">Tips</button></div>'+
+ '<div class="wiki-article-panel"><div class="wiki-article-panel-title" id="wiki-articlePanelTitle">ОБЗОР</div><div id="wiki-articleContent"></div></div>'+
  '<p class="wiki-source"><a href="'+i.source+'" target="_blank" rel="noopener">Открыть страницу предмета в источнике ↗</a></p>';
  $("detail").classList.add("wiki-open");wikiSetDetailTab("overview",i.id);$("detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
