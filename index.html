@@ -276,6 +276,18 @@ footer{background:#171321;border-top-color:#3a3150}
 @media(max-width:900px){.wiki-categories{grid-template-columns:repeat(3,minmax(0,1fr))}.wiki-items{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.wiki-hero{padding:17px}.wiki-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.wiki-items{grid-template-columns:repeat(2,minmax(0,1fr))}.wiki-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}}
 
+
+.wiki-source-section{margin-top:30px}
+.wiki-source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wiki-source-card{display:flex;flex-direction:column;gap:8px;min-height:145px;padding:16px;border:1px solid var(--wiki-line);border-radius:12px;background:linear-gradient(145deg,#211b30,#171321);color:var(--wiki-text);text-decoration:none;transition:.18s}
+.wiki-source-card:hover{border-color:#a98be0;transform:translateY(-2px);text-decoration:none;background:#29203b}
+.wiki-source-card>span{font-size:24px}
+.wiki-source-card b{font-size:14px}
+.wiki-source-card small{color:var(--wiki-muted);font-size:11px;line-height:1.4}
+.wiki-source-card em{margin-top:auto;color:var(--wiki-accent);font-size:11px;font-style:normal;font-weight:700}
+@media(max-width:800px){.wiki-source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wiki-source-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -458,13 +470,28 @@ footer{background:#171321;border-top-color:#3a3150}
 
 
 <section class="section" id="wiki"><h2 class="section-title">БАЗА <span>ЗНАНИЙ</span></h2><div id="wiki-encyclopedia">
-<section class="wiki-hero"><div class="wiki-kicker">База знаний · игровые данные</div><h1>RUST <span>WIKI</span></h1><p>Предметы, ресурсы, строительство и электричество. Каталог предметов с изображениями, shortname и ссылками на полные статьи Rust Wiki Facepunch.</p><div class="wiki-search"><input id="wiki-search" type="search" placeholder="Поиск предмета..." oninput="wikiRenderItems()"></div><div class="wiki-stats"><div class="wiki-stat"><b id="wiki-itemCount">0</b><small>предметов в каталоге</small></div><div class="wiki-stat"><b id="wiki-categoryCount">0</b><small>категорий</small></div><div class="wiki-stat"><b>Facepunch</b><small>источник игровых данных</small></div></div></section>
+<section class="wiki-hero"><div class="wiki-kicker">База знаний · игровые данные</div><h1>RUST <span>WIKI</span></h1><p>Предметы, ресурсы, строительство и электричество. Каталог предметов с изображениями, shortname и ссылками на полные статьи Rust Wiki Facepunch.</p><div class="wiki-search"><input id="wiki-search" type="search" placeholder="Поиск предмета..." oninput="wikiRenderItems()"></div><div class="wiki-stats"><div class="wiki-stat"><b id="wiki-itemCount">0</b><small>предметов в каталоге</small></div><div class="wiki-stat"><b id="wiki-categoryCount">0</b><small>категорий</small></div><div class="wiki-stat"><b>RustClash</b><small>источник каталога</small></div></div></section>
 <div class="wiki-heading"><h2>Категории</h2><button class="wiki-category" style="padding:8px 12px" onclick="wikiResetFilters()">Сбросить</button></div>
 <div class="wiki-categories" id="wiki-categories"></div>
+
+<section class="wiki-source-section">
+  <div class="wiki-heading"><h2>Полный каталог RustClash</h2><span class="wiki-muted">Категории с предметами и отдельными карточками</span></div>
+  <div class="wiki-source-grid">
+    <a class="wiki-source-card" href="https://ru-wiki.rustclash.com/group=food" target="_blank" rel="noopener"><span>🥕</span><b>Еда</b><small>159 предметов · питание и эффекты</small><em>Открыть каталог ↗</em></a>
+    <a class="wiki-source-card" href="https://ru-wiki.rustclash.com/group=medical" target="_blank" rel="noopener"><span>🩺</span><b>Медикаменты</b><small>6 предметов · медицинские предметы</small><em>Открыть каталог ↗</em></a>
+    <a class="wiki-source-card" href="https://ru-wiki.rustclash.com/group=clothing" target="_blank" rel="noopener"><span>🧥</span><b>Одежда</b><small>122 предмета · экипировка и защита</small><em>Открыть каталог ↗</em></a>
+    <a class="wiki-source-card" href="https://ru-wiki.rustclash.com/group=containers" target="_blank" rel="noopener"><span>📦</span><b>Контейнеры</b><small>49 объектов · контейнеры мира</small><em>Открыть каталог ↗</em></a>
+    <a class="wiki-source-card" href="https://ru-wiki.rustclash.com/group=animals" target="_blank" rel="noopener"><span>🐾</span><b>Животные</b><small>13 видов · обитатели острова</small><em>Открыть каталог ↗</em></a>
+    <a class="wiki-source-card" href="https://ru-wiki.rustclash.com/group=ores" target="_blank" rel="noopener"><span>⛏️</span><b>Руды</b><small>Месторождения и типы руды</small><em>Открыть каталог ↗</em></a>
+    <a class="wiki-source-card" href="https://ru-wiki.rustclash.com/group=trees" target="_blank" rel="noopener"><span>🌲</span><b>Деревья</b><small>42 объекта · деревья на карте</small><em>Открыть каталог ↗</em></a>
+    <a class="wiki-source-card" href="https://ru-wiki.rustclash.com/group=collectible" target="_blank" rel="noopener"><span>🪴</span><b>Подбираемые предметы</b><small>20 объектов · находки на карте</small><em>Открыть каталог ↗</em></a>
+    <a class="wiki-source-card" href="https://ru-wiki.rustclash.com/group=building-blocks" target="_blank" rel="noopener"><span>🧱</span><b>Строительные блоки</b><small>100 блоков · формы и элементы базы</small><em>Открыть каталог ↗</em></a>
+  </div>
+</section>
 <div class="wiki-heading"><h2 id="wiki-listTitle">Предметы</h2><span class="wiki-muted" id="wiki-resultCount"></span></div>
 <div class="wiki-items" id="wiki-items"></div>
 <section class="wiki-detail" id="wiki-detail"></section>
-<div class="wiki-footer">Источники игровых характеристик: RustClash Wiki и Rust Wiki Facepunch. Данные каталога пока охватывают выбранные справочные категории; игровые значения могут меняться после обновлений Rust.</div>
+<div class="wiki-footer">Каталог и карточки категорий предоставлены RustClash Wiki. Часть разделов открывается на сайте-источнике, где доступны полный список предметов и их подробные страницы. Rust Helper использует собственное оформление. Данные могут меняться после обновлений Rust.</div>
 </div></section><style>#wiki-encyclopedia{--wiki-bg:#100e18;--wiki-panel:#191525;--wiki-panel2:#211b30;--wiki-line:#3a3150;--wiki-text:#f1ecfa;--wiki-muted:#aaa0ba;--wiki-accent:#c7a8ff;--wiki-green:#c7a8ff;color:var(--wiki-text);font:14px Inter,ui-sans-serif,system-ui,Arial,sans-serif}
 
 
