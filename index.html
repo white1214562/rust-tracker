@@ -302,7 +302,7 @@ footer{background:#171321;border-top-color:#3a3150}
   </a>
   <nav>
     <a href="#players">Игроки</a>
-    <a href="wiki.html">Вики</a>
+    <a href="#wiki">Вики</a>
     <a href="cameras.html">Камеры ↗</a>
     <a href="#servers">Серверы</a>
     <a href="rustplus.html">Rust+ Helper ↗</a>
@@ -457,7 +457,119 @@ footer{background:#171321;border-top-color:#3a3150}
 </section>
 
 
-<section class="section" id="history">
+<section class="section" id="wiki"><h2 class="section-title">БАЗА <span>ЗНАНИЙ</span></h2><div id="wiki-encyclopedia">
+<section class="wiki-hero"><div class="wiki-kicker">База знаний · игровые данные</div><h1>RUST <span>WIKI</span></h1><p>Предметы, ресурсы, строительство и электричество. Каталог предметов с изображениями, shortname и ссылками на полные статьи Rust Wiki Facepunch.</p><div class="wiki-search"><input id="wiki-search" type="search" placeholder="Поиск предмета..." oninput="wikiRenderItems()"></div><div class="wiki-stats"><div class="wiki-stat"><b id="wiki-itemCount">0</b><small>предметов в каталоге</small></div><div class="wiki-stat"><b id="wiki-categoryCount">0</b><small>категорий</small></div><div class="wiki-stat"><b>Facepunch</b><small>источник игровых данных</small></div></div></section>
+<div class="wiki-heading"><h2>Категории</h2><button class="wiki-category" style="padding:8px 12px" onclick="wikiResetFilters()">Сбросить</button></div>
+<div class="wiki-categories" id="wiki-categories"></div>
+<div class="wiki-heading"><h2 id="wiki-listTitle">Предметы</h2><span class="wiki-muted" id="wiki-resultCount"></span></div>
+<div class="wiki-items" id="wiki-items"></div>
+<section class="wiki-detail" id="wiki-detail"></section>
+<div class="wiki-footer">Источники игровых характеристик: RustClash Wiki и Rust Wiki Facepunch. Данные каталога пока охватывают выбранные справочные категории; игровые значения могут меняться после обновлений Rust.</div>
+</div></section><style>#wiki-encyclopedia{--wiki-bg:#191b20;--wiki-panel:#22252b;--wiki-panel2:#292d34;--wiki-line:#30343c;--wiki-text:#f2f2f2;--wiki-muted:#9298a3;--wiki-accent:#c7a8ff;--wiki-green:#62d58b;color:var(--wiki-text);font:14px Arial,Helvetica,sans-serif}
+
+
+
+.wiki-brand{font-weight:900;letter-spacing:.4px}.wiki-brand span{color:var(--wiki-accent)}nav a:hover{color:#fff}
+.wiki-crumb{color:var(--wiki-muted);font-size:11px;margin-bottom:18px}.wiki-hero{padding:28px;border:1px solid var(--wiki-line);border-radius:14px;background:linear-gradient(120deg,#141f35,#101728)}.wiki-kicker{font-size:10px;letter-spacing:2px;color:#a99cff;text-transform:uppercase}.wiki-hero h1{font-size:34px;margin:10px 0}.wiki-hero h1 span{color:#a99cff}.wiki-hero p{color:var(--wiki-muted);margin:0 0 18px}.wiki-search{display:flex;gap:10px}.wiki-search input{width:100%;padding:13px 15px;border:1px solid #34435f;border-radius:8px;background:#0b1220;color:var(--wiki-text);outline:none}.wiki-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.wiki-stat{border-top:1px solid var(--wiki-line);padding-top:12px}.wiki-stat b{display:block;font-size:18px}.wiki-stat small{color:var(--wiki-muted)}
+.wiki-heading{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}.wiki-heading h2{font-size:17px;margin:0}.wiki-muted{color:var(--wiki-muted)}.wiki-categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.wiki-category{padding:13px;text-align:left;border:1px solid var(--wiki-line);border-radius:9px;background:var(--wiki-panel);color:var(--wiki-text);cursor:pointer}.wiki-category.wiki-active,.wiki-category:hover{border-color:var(--wiki-accent);background:#1a2038}.wiki-category b{display:block;margin-bottom:5px}.wiki-category small{color:var(--wiki-muted)}
+.wiki-items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.wiki-item{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border:1px solid var(--wiki-line);border-radius:10px;background:var(--wiki-panel);color:var(--wiki-text);cursor:pointer;min-width:0}.wiki-item:hover,.wiki-item.wiki-active{border-color:var(--wiki-accent);background:var(--wiki-panel2)}.wiki-item img{width:52px;height:52px;object-fit:contain;background:#0b1220;border:1px solid #26344c;border-radius:8px;padding:4px;flex:none}.wiki-item b{display:block;font-size:12px}.wiki-item small{display:block;color:var(--wiki-muted);font-size:10px;margin-top:5px}
+.wiki-detail{display:none;margin-top:24px;padding:0;border:0;background:transparent}.wiki-detail.wiki-open{display:block}
+.wiki-article-crumb{font-size:11px;color:var(--wiki-muted);margin:0 0 20px}
+.wiki-article-top{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:18px;align-items:start}
+.wiki-article-.wiki-article-main h2{font-size:30px;line-height:1.15;margin:8px 0 10px;font-weight:850}
+.wiki-article-badge{display:inline-block;padding:5px 9px;border:1px solid #4c3d70;border-radius:5px;background:#211b37;color:#c7b6ff;font-size:9px;font-weight:800;letter-spacing:1px}
+.wiki-article-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:18px;border:1px solid var(--wiki-line);border-radius:8px;background:linear-gradient(110deg,#151f33,#111a2b);overflow:hidden}
+.wiki-article-facts>div{padding:13px 14px;border-right:1px solid rgba(255,255,255,.035);min-width:0}.wiki-article-facts small{display:block;color:var(--wiki-muted);font-size:9px;letter-spacing:1px;margin-bottom:7px}.wiki-article-facts b{display:block;font-size:14px;overflow-wrap:anywhere}.wiki-article-facts .wiki-shortname{font-size:11px;color:#a9baff}
+.wiki-article-image{height:190px;border:1px solid var(--wiki-line);border-radius:8px;background:#111a2b;display:flex;align-items:center;justify-content:center;padding:12px}.wiki-article-image img{width:100%;height:100%;object-fit:contain}
+.wiki-article-tabs{display:flex;gap:0;margin:24px 0 14px;border:1px solid var(--wiki-line);border-radius:8px;overflow:hidden;width:max-content;max-width:100%;background:#111a2b}
+.wiki-article-tab{padding:10px 16px;border:0;border-right:1px solid var(--wiki-line);border-radius:0;background:transparent;color:var(--wiki-muted);font-size:12px;font-weight:700;cursor:pointer}.wiki-article-tab:last-child{border-right:0}.wiki-article-tab.wiki-active,.wiki-article-tab:hover{background:#4b8fe8;color:#fff}
+.wiki-article-panel{border:1px solid var(--wiki-line);border-radius:9px;background:#111a2b;overflow:hidden}.wiki-article-panel-title{padding:14px 16px;border-bottom:1px solid var(--wiki-line);font-size:10px;letter-spacing:1.5px;color:#aab6ca;font-weight:800}
+.wiki-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:18px 16px}.wiki-guide-block h3{font-size:12px;margin:0 0 8px;color:#e8edf7}.wiki-guide-block p{font-size:11px;line-height:1.65;color:#aab6ca;white-space:pre-line;margin:0}
+.wiki-source{font-size:11px;color:var(--wiki-muted);margin-top:16px}
+.wiki-empty{grid-column:1/-1;padding:25px;text-align:center;color:var(--wiki-muted);border:1px dashed var(--wiki-line);border-radius:10px}.wiki-footer{margin:34px 0 20px;padding-top:16px;border-top:1px solid var(--wiki-line);color:var(--wiki-muted);font-size:11px;line-height:1.6}
+@media(max-width:900px){.wiki-categories,.wiki-items{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.wiki-article-top{grid-template-columns:1fr}.wiki-article-image{width:190px;height:160px}.wiki-article-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.wiki-guide-grid{grid-template-columns:1fr}.wiki-categories,.wiki-items{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.wiki-hero{padding:20px}.wiki-hero h1{font-size:26px}.wiki-stats{grid-template-columns:1fr 1fr}.wiki-categories,.wiki-items{grid-template-columns:1fr}.wiki-detail-head{align-items:flex-start}.wiki-detail-head img{width:76px;height:76px}.wiki-detail-grid{grid-template-columns:1fr}}
+</style><script>(function(){
+const categories=[
+{id:"resources",name:"Ресурсы",icon:"◈"},
+{id:"building",name:"Строительство",icon:"▦"},
+{id:"components",name:"Компоненты",icon:"⚙"},
+{id:"electricity",name:"Электрика",icon:"ϟ"},
+{id:"deployables",name:"Предметы и постройки",icon:"⌂"}
+];
+const items=[
+{id:"wood",name:"Дерево",category:"resources",slug:"wood",desc:"Дерево собирают с деревьев. Оно используется во многих рецептах и для топлива.",stack:"1000",craft:"Не создаётся на верстаке.",recycle:"Не перерабатывается.",research:"Не исследуется.",source:"https://wiki.facepunch.com/rust/item/wood"},
+{id:"metal.fragments",name:"Фрагменты металла",category:"resources",slug:"metal.fragments",desc:"Базовый ресурс, используемый в строительстве и изготовлении предметов.",stack:"1000",craft:"См. игровые способы получения в Rust Wiki.",recycle:"Результат зависит от перерабатываемого предмета.",research:"—",source:"https://wiki.facepunch.com/rust/item/metal.fragments"},
+{id:"stones",name:"Камень",category:"resources",slug:"stones",desc:"Основной строительный ресурс.",stack:"1000",craft:"Не создаётся на верстаке.",recycle:"Не перерабатывается.",research:"Не исследуется.",source:"https://wiki.facepunch.com/rust/item/stones"},
+{id:"cloth",name:"Ткань",category:"resources",slug:"cloth",desc:"Ресурс, используемый в различных предметах и постройках.",stack:"1000",craft:"См. страницу предмета в Rust Wiki.",recycle:"Зависит от исходного предмета.",research:"—",source:"https://wiki.facepunch.com/rust/item/cloth"},
+{id:"scrap",name:"Металлолом",category:"resources",slug:"scrap",desc:"Игровой ресурс, используемый в системе исследования и обмена.",stack:"1000",craft:"Не создаётся на верстаке.",recycle:"Получается из ряда перерабатываемых предметов.",research:"Используется для исследования.",source:"https://wiki.facepunch.com/rust/item/scrap"},
+{id:"building.planner",name:"План постройки",category:"building",slug:"building.planner",desc:"Предмет для размещения строительных блоков.",stack:"1",craft:"20 дерева · без верстака.",recycle:"12 дерева.",research:"120 металлолома.",source:"https://wiki.facepunch.com/rust/item/building.planner"},
+{id:"door.hinged.wood",name:"Деревянная дверь",category:"building",slug:"door.hinged.wood",desc:"Дверь для защиты входа в постройку. Поддерживает замки.",stack:"1",craft:"300 дерева · без верстака.",recycle:"См. актуальную таблицу Rust Wiki.",research:"См. актуальную таблицу Rust Wiki.",hp:"200",decay:"3 часа",repair:"Молоток: до 150 дерева за полный ремонт.",craft:"300 дерева · 7–30 секунд · верстак не требуется.",recycle:"Обычный переработчик: 180 дерева (60%); безопасная зона: 120 дерева (40%).",research:"Чертёж известен по умолчанию.",source:"https://wiki.rustclash.com/item/wooden-door"},
+{id:"lock.code",name:"Кодовый замок",category:"building",slug:"lock.code",desc:"Электронный замок, который открывается четырёхзначным кодом.",stack:"10",craft:"100 фрагментов металла · без верстака.",recycle:"60 фрагментов металла.",research:"120 металлолома.",source:"https://wiki.facepunch.com/rust/item/lock.code"},
+{id:"cupboard.tool",name:"Шкаф с инструментами",category:"building",slug:"cupboard.tool",desc:"Определяет право строительства и обслуживание постройки в радиусе действия.",stack:"1",craft:"1000 дерева · без верстака.",recycle:"600 дерева.",research:"120 металлолома.",hp:"100",decay:"48 часов",repair:"Молоток: до 500 дерева; ремонтный верстак: до 200 дерева.",craft:"1000 дерева · 7–30 секунд · верстак не требуется.",recycle:"Обычный переработчик: 600 дерева (60%); безопасная зона: 400 дерева (40%).",research:"Чертёж известен по умолчанию.",source:"https://wiki.rustclash.com/item/tool-cupboard"},
+{id:"workbench1",name:"Верстак 1 уровня",category:"building",slug:"workbench1",desc:"Открывает изготовление предметов, требующих первый уровень верстака.",stack:"1",craft:"500 дерева и 100 фрагментов металла.",recycle:"300 дерева и 60 фрагментов металла.",research:"60 металлолома.",source:"https://wiki.facepunch.com/rust/item/workbench1"},
+{id:"research.table",name:"Стол для исследований",category:"deployables",slug:"research.table",desc:"Позволяет изучать найденные предметы за металлолом.",stack:"1",craft:"200 фрагментов металла и 20 металлолома; требуется верстак 1 уровня.",recycle:"120 фрагментов металла.",research:"60 металлолома.",source:"https://wiki.facepunch.com/rust/item/research.table"},
+{id:"table",name:"Стол",category:"deployables",slug:"table",desc:"Декоративный предмет, дающий комфорт находящимся рядом игрокам.",stack:"1",craft:"100 дерева · без верстака.",recycle:"60 дерева.",research:"15 металлолома.",source:"https://wiki.facepunch.com/rust/item/table"},
+{id:"composter",name:"Компостер",category:"deployables",slug:"composter",desc:"Производит удобрение из подходящих для компостирования предметов.",stack:"1",craft:"200 дерева и 2 брезента · без верстака.",recycle:"120 дерева и брезент.",research:"120 металлолома.",source:"https://wiki.facepunch.com/rust/item/composter"},
+{id:"electric.solarpanel.large",name:"Большая солнечная панель",category:"electricity",slug:"electric.solarpanel.large",desc:"Преобразует солнечный свет в электричество. Выработка зависит от положения солнца и угла панели.",stack:"3",craft:"5 единиц высококачественного металла и 1 технический мусор; верстак 1 уровня.",recycle:"См. актуальную таблицу Rust Wiki.",research:"См. актуальную таблицу Rust Wiki.",source:"https://wiki.facepunch.com/rust/item/electric.solarpanel.large"},
+{id:"electric.heater",name:"Электрический обогреватель",category:"electricity",slug:"electric.heater",desc:"Обогревает помещение и помогает поддерживать комфортную температуру рядом с растениями.",stack:"1",craft:"Рецепт и уровень верстака не подтверждены в проверенном фрагменте источника.",recycle:"Обычный переработчик: 120 фрагментов металла (60%); безопасная зона: 80 (40%).",research:"30 металлолома на исследовательском столе.",hp:"200",repair:"Максимальная стоимость ремонта: 40 на ремонтном верстаке или 100 молотком (материал в краткой таблице не обозначен).",power:"Потребление: 3 единицы энергии.",source:"https://wiki.rustclash.com/item/electric-heater"}
+];
+let active="all";
+const $=id=>document.getElementById("wiki-"+id);
+function imageUrl(item){return "https://raw.githubusercontent.com/JustinJAG/RustIcons/main/icons/"+item.slug+".png";}
+function renderCategories(){
+  $("categories").innerHTML=categories.map(c=>'<button class="wiki-category wiki-'+(active===c.id?'active':'')+'" onclick="wikiSetCategory(\''+c.id+'\')"><b>'+c.icon+'　'+c.name+'</b><small>'+items.filter(i=>i.category===c.id).length+' предметов</small></button>').join("");
+}
+function wikiSetCategory(id){active=active===id?"all":id;renderCategories();wikiRenderItems();}
+function wikiResetFilters(){active="all";$("search").value="";$("detail").classList.remove("wiki-open");renderCategories();wikiRenderItems();}
+function wikiRenderItems(){
+ const q=$("search").value.trim().toLowerCase();
+ const found=items.filter(i=>(active==="all"||i.category===active)&&(!q||(i.name+" "+i.desc+" "+i.id).toLowerCase().includes(q)));
+ $("items").innerHTML=found.length?found.map(i=>'<button class="wiki-item" onclick="wikiShowItem(\''+i.id+'\')"><img src="'+imageUrl(i)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span><b>'+i.name+'</b><small>'+categories.find(c=>c.id===i.category).name+'</small></span></button>').join(""):'<div class="wiki-empty">Ничего не найдено.</div>';
+ $("resultCount").textContent=found.length+" предметов";
+ $("listTitle").textContent=q?"Результаты поиска":active==="all"?"Предметы":categories.find(c=>c.id===active).name;
+}
+function wikiSetDetailTab(tab,id){
+ document.querySelectorAll("#wiki-encyclopedia .wiki-article-tab").forEach(button=>button.classList.toggle("active",button.dataset.tab===tab));
+ const item=items.find(x=>x.id===id);if(!item)return;
+ const content=$("articleContent");
+ const box=(title,body)=>'<section class="wiki-guide-block"><h3>'+title+'</h3><p>'+escapeHTML(body||"Для этого предмета источник не указывает подтверждённые данные.")+'</p></section>';
+ if(tab==="craft"){
+   content.innerHTML='<div class="wiki-guide-grid">'+box("Материалы и рецепт",item.craft)+box("Исследование и чертёж",item.research)+'</div>';
+ }else if(tab==="recycle"){
+   content.innerHTML='<div class="wiki-guide-grid">'+box("Выход переработки",item.recycle)+box("Размер стака",item.stack)+'</div>';
+ }else if(tab==="durability"){
+   content.innerHTML='<div class="wiki-guide-grid">'+box("Прочность (HP)",item.hp||"Нет подтверждённых данных")+box("Износ / распад",item.decay||"Не указан в проверенном источнике")+box("Ремонт",item.repair||"Нет подтверждённых данных")+box("Дополнительные параметры",item.power||"Нет дополнительных параметров")+'</div>';
+ }else{
+   content.innerHTML='<div class="wiki-guide-grid">'+box("Описание",item.desc)+box("Основная информация","Shortname: "+item.id+"\nРазмер стака: "+(item.stack||"не указан"))+'</div>';
+ }
+}
+function wikiShowItem(id){
+ const i=items.find(x=>x.id===id);if(!i)return;
+ const cat=categories.find(c=>c.id===i.category)||{name:"Другое"};
+ $("detail").innerHTML=
+ '<div class="wiki-article-crumb">Rust Helper　›　Rust Wiki　›　'+escapeHTML(cat.name)+'　›　'+escapeHTML(i.name)+'</div>'+
+ '<div class="wiki-article-top"><div class="wiki-article-main">'+
+ '<div class="wiki-kicker">'+escapeHTML(cat.name)+'</div><h2>'+escapeHTML(i.name).toUpperCase()+'</h2>'+
+ '<span class="wiki-article-badge">'+escapeHTML(cat.name.toUpperCase())+'</span>'+
+ '<div class="wiki-article-facts">'+
+ '<div><small>РАЗМЕР СТАКА</small><b>'+escapeHTML(i.stack||"—")+'</b></div>'+
+ '<div><small>КАТЕГОРИЯ</small><b>'+escapeHTML(cat.name)+'</b></div>'+
+ '<div><small>SHORTNAME</small><b class="wiki-shortname">'+escapeHTML(i.id)+'</b></div>'+
+ '<div><small>ТИП</small><b>Предмет Rust</b></div>'+
+ '</div></div><div class="wiki-article-image"><img src="'+imageUrl(i)+'" alt="'+escapeHTML(i.name)+'" onerror="this.style.visibility=\'hidden\'"></div></div>'+
+ '<div class="wiki-article-tabs"><button class="wiki-article-tab wiki-active" data-tab="overview" onclick="wikiSetDetailTab(\'overview\',\''+i.id+'\')">Обзор</button>'+
+ '<button class="wiki-article-tab" data-tab="craft" onclick="wikiSetDetailTab(\'craft\',\''+i.id+'\')">Создание</button>'+
+ '<button class="wiki-article-tab" data-tab="recycle" onclick="wikiSetDetailTab(\'recycle\',\''+i.id+'\')">Переработка</button><button class="wiki-article-tab" data-tab="durability" onclick="wikiSetDetailTab(\'durability\',\''+i.id+'\')">Прочность</button></div>'+
+ '<div class="wiki-article-panel"><div class="wiki-article-panel-title">ГАЙД</div><div id="wiki-articleContent"></div></div>'+
+ '<p class="wiki-source"><a href="'+i.source+'" target="_blank" rel="noopener">Открыть страницу предмета в источнике ↗</a></p>';
+ $("detail").classList.add("wiki-open");wikiSetDetailTab("overview",i.id);$("detail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("itemCount").textContent=items.length;$("categoryCount").textContent=categories.length;
+const initialSearch=new URLSearchParams(window.location.search).get("search");
+if(initialSearch){$("search").value=initialSearch;}
+renderCategories();wikiRenderItems();
+if(initialSearch){const match=items.find(item=>item.name.toLowerCase()===initialSearch.toLowerCase());if(match)wikiShowItem(match.id);}
+})();</script><section class="section" id="history">
   <h2 class="section-title">ИСТОРИЯ <span>ПОИСКА</span></h2>
   <div id="historyList"></div>
   <button class="secondary" onclick="clearHistory()" style="margin-top:12px">ОЧИСТИТЬ ИСТОРИЮ</button>
