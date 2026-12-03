@@ -277,16 +277,6 @@ footer{background:#171321;border-top-color:#3a3150}
 @media(max-width:600px){.wiki-hero{padding:17px}.wiki-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.wiki-items{grid-template-columns:repeat(2,minmax(0,1fr))}.wiki-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}}
 
 
-.wiki-source-section{margin-top:30px}
-.wiki-source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.wiki-source-card{display:flex;flex-direction:column;gap:8px;min-height:145px;padding:16px;border:1px solid var(--wiki-line);border-radius:12px;background:linear-gradient(145deg,#211b30,#171321);color:var(--wiki-text);text-decoration:none;transition:.18s}
-.wiki-source-card:hover{border-color:#a98be0;transform:translateY(-2px);text-decoration:none;background:#29203b}
-.wiki-source-card>span{font-size:24px}
-.wiki-source-card b{font-size:14px}
-.wiki-source-card small{color:var(--wiki-muted);font-size:11px;line-height:1.4}
-.wiki-source-card em{margin-top:auto;color:var(--wiki-accent);font-size:11px;font-style:normal;font-weight:700}
-@media(max-width:800px){.wiki-source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.wiki-source-grid{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -474,20 +464,6 @@ footer{background:#171321;border-top-color:#3a3150}
 <div class="wiki-heading"><h2>Категории</h2><button class="wiki-category" style="padding:8px 12px" onclick="wikiResetFilters()">Сбросить</button></div>
 <div class="wiki-categories" id="wiki-categories"></div>
 
-<section class="wiki-source-section">
-  <div class="wiki-heading"><h2>Каталог игровых категорий</h2><span class="wiki-muted">Дополнительные разделы справочника — структура для дальнейшего наполнения</span></div>
-  <div class="wiki-source-grid">
-    <div class="wiki-source-card"><span>🥕</span><b>Еда</b><small>159 предметов · питание и эффекты</small><em>Категория справочника</em></div>
-    <div class="wiki-source-card"><span>🩺</span><b>Медикаменты</b><small>6 предметов · медицинские предметы</small><em>Раздел базы знаний</em></div>
-    <div class="wiki-source-card"><span>🧥</span><b>Одежда</b><small>122 предмета · экипировка и защита</small><em>Раздел базы знаний</em></div>
-    <div class="wiki-source-card"><span>📦</span><b>Контейнеры</b><small>49 объектов · контейнеры мира</small><em>Раздел базы знаний</em></div>
-    <div class="wiki-source-card"><span>🐾</span><b>Животные</b><small>13 видов · обитатели острова</small><em>Раздел базы знаний</em></div>
-    <div class="wiki-source-card"><span>⛏️</span><b>Руды</b><small>Месторождения и типы руды</small><em>Раздел базы знаний</em></div>
-    <div class="wiki-source-card"><span>🌲</span><b>Деревья</b><small>42 объекта · деревья на карте</small><em>Раздел базы знаний</em></div>
-    <div class="wiki-source-card"><span>🪴</span><b>Подбираемые предметы</b><small>20 объектов · находки на карте</small><em>Раздел базы знаний</em></div>
-    <div class="wiki-source-card"><span>🧱</span><b>Строительные блоки</b><small>100 блоков · формы и элементы базы</small><em>Раздел базы знаний</em></div>
-  </div>
-</section>
 <div class="wiki-heading"><h2 id="wiki-listTitle">Предметы</h2><span class="wiki-muted" id="wiki-resultCount"></span></div>
 <div class="wiki-items" id="wiki-items"></div>
 <section class="wiki-detail" id="wiki-detail"></section>
