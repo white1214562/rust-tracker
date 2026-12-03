@@ -1039,10 +1039,8 @@ function resetWikiFilter(){
   renderWikiCategories();renderWikiItems();
 }
 function showWikiItem(index){
-  const item=rustWikiItems[index],detail=$("wikiDetail");if(!item||!detail)return;
-  const category=rustWikiCategories.find(c=>c.id===item.category);
-  detail.innerHTML='<h4>'+item.icon+' '+escapeHTML(item.name)+'</h4><p><strong>Категория:</strong> '+escapeHTML(category?category.name:"Другое")+'<br>'+escapeHTML(item.desc)+'</p>';
-  detail.classList.add("open");
+  const item=rustWikiItems[index];if(!item)return;
+  window.location.href="wiki.html?search="+encodeURIComponent(item.name);
 }
 function renderWikiItems(){
   const list=$("wikiItems");if(!list)return;
