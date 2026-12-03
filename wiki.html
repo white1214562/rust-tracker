@@ -39,7 +39,7 @@ main{max-width:1240px;margin:28px auto;padding:0 26px}.crumb{color:var(--muted);
 <div class="heading"><h2 id="listTitle">Предметы</h2><span class="muted" id="resultCount"></span></div>
 <div class="items" id="items"></div>
 <section class="detail" id="detail"></section>
-<div class="footer">Источник названий, изображений и игровых характеристик: официальная Rust Wiki Facepunch. Данные каталога ограничены выбранными справочными категориями; игровые значения могут меняться после обновлений Rust.</div>
+<div class="footer">Источники игровых характеристик: RustClash Wiki и Rust Wiki Facepunch. Данные каталога пока охватывают выбранные справочные категории; игровые значения могут меняться после обновлений Rust.</div>
 </main>
 <script>
 const categories=[
@@ -114,7 +114,7 @@ function showItem(id){
  '<button class="article-tab" data-tab="craft" onclick="setDetailTab(\'craft\',\''+i.id+'\')">Создание</button>'+
  '<button class="article-tab" data-tab="recycle" onclick="setDetailTab(\'recycle\',\''+i.id+'\')">Переработка</button><button class="article-tab" data-tab="durability" onclick="setDetailTab(\'durability\',\''+i.id+'\')">Прочность</button></div>'+
  '<div class="article-panel"><div class="article-panel-title">ГАЙД</div><div id="articleContent"></div></div>'+
- '<p class="source"><a href="'+i.source+'" target="_blank" rel="noopener">Открыть полную страницу предмета в Rust Wiki Facepunch ↗</a></p>';
+ '<p class="source"><a href="'+i.source+'" target="_blank" rel="noopener">Открыть страницу предмета в источнике ↗</a></p>';
  $("detail").classList.add("open");setDetailTab("overview",i.id);$("detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("itemCount").textContent=items.length;$("categoryCount").textContent=categories.length;
