@@ -529,7 +529,7 @@ function wikiRenderItems(){
  $("listTitle").textContent=q?"Результаты поиска":active==="all"?"Предметы":categories.find(c=>c.id===active).name;
 }
 function wikiSetDetailTab(tab,id){
- document.querySelectorAll("#wiki-encyclopedia .wiki-article-tab").forEach(button=>button.classList.toggle("active",button.dataset.tab===tab));
+ document.querySelectorAll("#wiki-encyclopedia .wiki-article-tab").forEach(button=>button.classList.toggle("wiki-active",button.dataset.tab===tab));
  const item=items.find(x=>x.id===id);if(!item)return;
  const content=$("articleContent");
  const box=(title,body)=>'<section class="wiki-guide-block"><h3>'+title+'</h3><p>'+escapeHTML(body||"Для этого предмета источник не указывает подтверждённые данные.")+'</p></section>';
@@ -565,8 +565,6 @@ function wikiShowItem(id){
  $("detail").classList.add("wiki-open");wikiSetDetailTab("overview",i.id);$("detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("itemCount").textContent=items.length;$("categoryCount").textContent=categories.length;
-const initialSearch=new URLSearchParams(window.location.search).get("search");
-if(initialSearch){$("search").value=initialSearch;}
 renderCategories();wikiRenderItems();
 if(initialSearch){const match=items.find(item=>item.name.toLowerCase()===initialSearch.toLowerCase());if(match)wikiShowItem(match.id);}
 })();</script><section class="section" id="history">
@@ -1152,7 +1150,7 @@ function resetWikiFilter(){
 }
 function showWikiItem(index){
   const item=rustWikiItems[index];if(!item)return;
-  window.location.href="wiki.html?search="+encodeURIComponent(item.name);
+  window.location.href="index.html#wiki";
 }
 function renderWikiItems(){
   const list=$("wikiItems");if(!list)return;
