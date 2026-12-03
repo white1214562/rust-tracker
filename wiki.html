@@ -112,7 +112,7 @@ function showItem(id){
  '</div></div><div class="article-image"><img src="'+imageUrl(i)+'" alt="'+escapeHTML(i.name)+'" onerror="this.style.visibility=\'hidden\'"></div></div>'+
  '<div class="article-tabs"><button class="article-tab active" data-tab="overview" onclick="setDetailTab(\'overview\',\''+i.id+'\')">Обзор</button>'+
  '<button class="article-tab" data-tab="craft" onclick="setDetailTab(\'craft\',\''+i.id+'\')">Создание</button>'+
- '<button class="article-tab" data-tab="recycle" onclick="setDetailTab(\'recycle\',\''+i.id+'\')">Переработка</button><button class="article-tab" data-tab="durability" onclick="setDetailTab('durability',''+i.id+'')">Прочность</button></div>'+
+ '<button class="article-tab" data-tab="recycle" onclick="setDetailTab(\'recycle\',\''+i.id+'\')">Переработка</button><button class="article-tab" data-tab="durability" onclick="setDetailTab(\'durability\',\''+i.id+'\')">Прочность</button></div>'+
  '<div class="article-panel"><div class="article-panel-title">ГАЙД</div><div id="articleContent"></div></div>'+
  '<p class="source"><a href="'+i.source+'" target="_blank" rel="noopener">Открыть полную страницу предмета в Rust Wiki Facepunch ↗</a></p>';
  $("detail").classList.add("open");setDetailTab("overview",i.id);$("detail").scrollIntoView({behavior:"smooth",block:"start"});
