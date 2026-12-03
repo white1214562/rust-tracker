@@ -566,7 +566,13 @@ function wikiShowItem(id){
 }
 $("itemCount").textContent=items.length;$("categoryCount").textContent=categories.length;
 renderCategories();wikiRenderItems();
-if(initialSearch){const match=items.find(item=>item.name.toLowerCase()===initialSearch.toLowerCase());if(match)wikiShowItem(match.id);}
+
+
+window.wikiRenderItems=wikiRenderItems;
+window.wikiResetFilters=wikiResetFilters;
+window.wikiSetCategory=wikiSetCategory;
+window.wikiShowItem=wikiShowItem;
+window.wikiSetDetailTab=wikiSetDetailTab;
 })();</script><section class="section" id="history">
   <h2 class="section-title">ИСТОРИЯ <span>ПОИСКА</span></h2>
   <div id="historyList"></div>
