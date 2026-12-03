@@ -118,7 +118,10 @@ function showItem(id){
  $("detail").classList.add("open");setDetailTab("overview",i.id);$("detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("itemCount").textContent=items.length;$("categoryCount").textContent=categories.length;
+const initialSearch=new URLSearchParams(window.location.search).get("search");
+if(initialSearch){$("search").value=initialSearch;}
 renderCategories();renderItems();
+if(initialSearch){const match=items.find(item=>item.name.toLowerCase()===initialSearch.toLowerCase());if(match)showItem(match.id);}
 </script>
 </body>
 </html>
