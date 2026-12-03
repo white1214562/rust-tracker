@@ -804,13 +804,7 @@ window.wikiResetFilters=wikiResetFilters;
 window.wikiSetCategory=wikiSetCategory;
 window.wikiShowItem=wikiShowItem;
 window.wikiSetDetailTab=wikiSetDetailTab;
-})();</script><section class="section" id="history">
-  <h2 class="section-title">ИСТОРИЯ <span>ПОИСКА</span></h2>
-  <div id="historyList"></div>
-  <button class="secondary" onclick="clearHistory()" style="margin-top:12px">ОЧИСТИТЬ ИСТОРИЮ</button>
-</section>
-
-</main>
+})();</script></main>
 
 <footer>
   RUST HELPER © 2026<br>
@@ -865,47 +859,6 @@ function formatDate(value){
   return Number.isNaN(d.getTime())?"Нет данных":d.toLocaleDateString("ru-RU");
 }
 
-/* История поиска */
-
-function getHistory(){
-  try{
-    const v=JSON.parse(localStorage.getItem("rustHistory")||"[]");
-    return Array.isArray(v)?v:[];
-  }catch{return [];}
-}
-
-function saveHistory(query){
-  let h=getHistory().filter(x=>x!==query);
-  h.unshift(query);
-  localStorage.setItem("rustHistory",JSON.stringify(h.slice(0,10)));
-  showHistory();
-}
-
-function showHistory(){
-  const h=getHistory();
-
-  $("historyList").innerHTML=h.length?h.map((item,i)=>`
-    <div class="history-item">
-      <strong>${escapeHTML(item)}</strong>
-      <button onclick="repeatSearch(${i})">ОТКРЫТЬ</button>
-    </div>
-  `).join(""):'<div class="empty">История пока пуста.</div>';
-}
-
-function repeatSearch(i){
-  const q=getHistory()[i];
-  if(!q)return;
-
-  $("playerSearch").value=q;
-  searchPlayer();
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function clearHistory(){
-  localStorage.removeItem("rustHistory");
-  showHistory();
-}
-
 /* Steam */
 
 async function searchPlayer(){
@@ -955,7 +908,6 @@ async function searchPlayer(){
       </div>
     `;
 
-    saveHistory(input);
 
     const statsResponse=await fetch("/api/rust-stats?steamid="+encodeURIComponent(player.steamid));
     const stats=await statsResponse.json();
@@ -1693,7 +1645,7 @@ async function saveHelperSettings(){
 
 /* Запуск */
 
-showHistory();
+try{localStorage.removeItem("rustHistory");}catch{}
 loadServers();
 loadRustPlusProfile();
 
