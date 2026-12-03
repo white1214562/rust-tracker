@@ -15,7 +15,10 @@
   --text:#f2f2f2;--muted:#9298a3;--green:#62d58b;--red:#ff7777;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+.section[id]{scroll-margin-top:18px}
+header nav a{display:inline-flex;align-items:center;min-height:38px;padding:8px 10px;border-radius:7px;cursor:pointer;pointer-events:auto;position:relative;z-index:2}
+header nav a:hover,header nav a:focus-visible{color:#fff;background:#292d35;outline:none}
 body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
 button,input,select{font:inherit}
 button{border:0;border-radius:7px;padding:11px 15px;background:var(--orange);color:white;font-weight:800;cursor:pointer;transition:.2s}
@@ -293,11 +296,11 @@ footer{background:#171321;border-top-color:#3a3150}
     </svg>
     <span class="brand-wordmark">RUST <b>HELPER</b></span>
   </a>
-  <nav>
-    <a href="#players">Игроки</a>
-    <a href="#servers">Серверы</a>
-    <a href="#rustplus">Rust+ Helper</a>
-    <a href="#history">История</a>
+  <nav aria-label="Основная навигация">
+    <a href="#players" data-section-link="players">Игроки</a>
+    <a href="#servers" data-section-link="servers">Серверы</a>
+    <a href="#rustplus" data-section-link="rustplus">Rust+ Helper</a>
+    <a href="#history" data-section-link="history">История</a>
   </nav>
 </header>
 
@@ -467,6 +470,18 @@ footer{background:#171321;border-top-color:#3a3150}
 
 <script>
 const $ = id => document.getElementById(id);
+
+/* Надёжная навигация по разделам на странице Rust+ Helper */
+document.querySelectorAll("header nav a[data-section-link]").forEach(link=>{
+  link.addEventListener("click",event=>{
+    const targetId=link.dataset.sectionLink;
+    const target=document.getElementById(targetId);
+    if(!target)return;
+    event.preventDefault();
+    target.scrollIntoView({behavior:"smooth",block:"start"});
+    if(history.replaceState)history.replaceState(null,"","#"+targetId);
+  });
+});
 
 let currentPage = 1;
 let totalPages = 1;
