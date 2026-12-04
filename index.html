@@ -74,6 +74,8 @@ main{max-width:1250px;margin:auto;padding:35px 20px}
 .offline{color:var(--red)}
 .server-actions{display:flex;gap:6px;flex-wrap:wrap}
 .server-actions a,.server-actions button{display:inline-flex;align-items:center;justify-content:center;padding:8px 10px;border-radius:6px;font-size:10px;font-weight:800}
+.copy-connect{background:#30283e;color:#eee7f8}
+.copy-connect:hover{background:#493b60}
 .connect{background:var(--orange);color:white}
 .details{background:#30343c;color:#eee}
 .favorite-btn{background:#30343c;color:#ddd;padding:8px 10px}
@@ -860,13 +862,46 @@ function renderServers(){
             <button class="favorite-btn ${favorite?"active":""}" onclick="toggleFavorite('${escapeHTML(id)}')" title="Избранное">
               ${favorite?"★":"☆"}
             </button>
-            ${connect?`<a class="connect" href="${escapeHTML(connect)}">ПОДКЛЮЧИТЬСЯ</a>`:""}
+            ${connect?`<a class="connect" href="${escapeHTML(connect)}">ПОДКЛЮЧИТЬСЯ</a><button type="button" class="copy-connect" onclick="copyServerConnect('${encodeURIComponent(connect)}',this)" title="Скопировать команду подключения">КОПИРОВАТЬ</button>`:""}
             ${details?`<a class="details" href="${escapeHTML(details)}" target="_blank" rel="noopener noreferrer">ПОДРОБНЕЕ ↗</a>`:""}
           </div>
         </div>
       </article>
     `;
   }).join("");
+}
+
+async function copyServerConnect(encodedConnect,button){
+  let copied=false;
+  const connect=decodeURIComponent(encodedConnect);
+  try{
+    if(navigator.clipboard&&window.isSecureContext){
+      await navigator.clipboard.writeText(connect);
+      copied=true;
+    }else{
+      const field=document.createElement("textarea");
+      field.value=connect;
+      field.setAttribute("readonly","");
+      field.style.position="fixed";
+      field.style.opacity="0";
+      document.body.appendChild(field);
+      field.select();
+      copied=document.execCommand("copy");
+      field.remove();
+    }
+  }catch(error){copied=false;}
+  if(button){
+    const original=button.dataset.originalText||button.textContent;
+    button.dataset.originalText=original;
+    button.textContent=copied?"СКОПИРОВАНО":"ОШИБКА";
+    if(copied){
+      button.title="Скопировано: "+connect;
+      setTimeout(()=>{
+        button.textContent=original;
+        button.title="Скопировать команду подключения";
+      },1800);
+    }
+  }
 }
 
 function updatePagination(){
