@@ -248,6 +248,17 @@ footer{background:#171321;border-top-color:#3a3150}
 @media(max-width:520px){.brand-mark{width:35px;height:35px}.brand-wordmark{font-size:17px;letter-spacing:1px}}
 
 
+
+/* Shared responsive visual refresh */
+:root{--bg:#0b1018;--panel:#141d2b;--panel2:#1d293a;--border:#304057;--line:#304057;--text:#eef3fa;--muted:#aab8ca;--orange:#d9b2ff;--orange2:#ebd6ff;--accent:#d9b2ff;--red:#ff8c96}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at top,#20243d 0,transparent 55%),var(--bg);line-height:1.5}
+header{background:#111927;border-bottom:1px solid var(--border)}
+.hero{background:linear-gradient(135deg,#202b42,#111927);border-radius:16px}.hero h1{letter-spacing:-.035em}
+.feature,.toolbar,.server-card,.result,.group,.rp-camera-group,.rp-event{border-radius:14px;background:var(--panel);box-shadow:0 5px 20px #0002}
+button{border-radius:10px}button:not(.secondary):not(.rp-camera-code){color:#14111c}button.secondary,.rp-camera-code{color:var(--text)}
+input,select{border-radius:10px;background:#0e1724}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:700px){header{flex-wrap:wrap;gap:10px}nav{flex-wrap:wrap;gap:6px}.player-search{flex-direction:column}.hero h1{font-size:clamp(26px,8vw,44px)}main{padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 
@@ -1248,7 +1259,7 @@ async function loadRustPlusProfile(){
       if(document.visibilityState==="visible"){
         loadRustPlusEvents();
       }
-    },15000);
+    },5000);
 
   }catch(error){
     container.innerHTML=`
